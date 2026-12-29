@@ -1,0 +1,129 @@
+name: Release
+
+# A pushed tag is the release: Swift Package Manager resolves versions from
+# the repository's tags, and there is no package registry to publish to. This
+# workflow runs the checks again on the tagged commit, checks that the tag
+# matches the version in the code and the changelog, and creates the GitHub
+# Release from the changelog. CONTRIBUTING.md has the steps.
+
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+*']
+
+permissions:
+  contents: read
+
+jobs:
+  # The same checks as CI (.github/workflows/ci.yml), on the exact commit
+  # being released. Keep the two in step.
+  checks:
+    name: Tests and release build
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Xcode and Swift
+        run: |
+          xcodebuild -version
+          swift --version
+      # The first available iPhone simulator: the runner's list changes with
+      # its Xcode.
+      - name: Pick a simulator
+        run: |
+          id=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          for runtime, devices in json.load(sys.stdin)["devices"].items():
+              if "iOS" in runtime:
+                  for d in devices:
+                      if d["name"].startswith("iPhone"):
+                          print(d["udid"]); sys.exit()
+          ')
+          test -n "$id"
+          echo "SIMULATOR=$id" >> "$GITHUB_ENV"
+          xcrun simctl bootstatus "$id" -b
+      # Both products and their tests. Warnings are errors in this package's
+      # targets, not in NFCPassportReader's (tool/strict.xcconfig says why).
+      - name: Tests
+        run: |
+          xcodebuild test -scheme VerifNer-Package \
+            -destination "platform=iOS Simulator,id=$SIMULATOR" \
+            -xcconfig tool/strict.xcconfig
+      # What an app's release build compiles: no test-only path left behind.
+      - name: Release build
+        run: |
+          xcodebuild build -scheme VerifNer-Package -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -xcconfig tool/strict.xcconfig
+
+  github-release:
+    name: Create the GitHub Release from the changelog
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # Fails when the tag does not match VerifNerSDK.version, or
+      # CHANGELOG.md has no dated section for the version: the release steps
+      # in CONTRIBUTING.md require both, and a red run on the tag is the
+      # tripwire that they were skipped.
+      - name: Verify the tag, create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME}"
+          VERSION="${TAG#v}"
+
+          CODE_VERSION=$(sed -n 's/^[[:space:]]*public static let version = "\(.*\)"[[:space:]]*$/\1/p' Sources/VerifNer/Version.swift)
+          if [ "$CODE_VERSION" != "$VERSION" ]; then
+            echo "Sources/VerifNer/Version.swift says '$CODE_VERSION' but the tag says $VERSION" >&2
+            exit 1
+          fi
+
+          # The version's section of CHANGELOG.md: "## [x.y.z] - YYYY-MM-DD",
+          # up to the next "## " heading, without the link references.
+          NOTES="$RUNNER_TEMP/notes.md"
+          if ! awk -v ver="$VERSION" '
+            /^## / {
+              head = "## [" ver "] - "
+              f = (index($0, head) == 1 && substr($0, length(head) + 1) ~ /^[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9][ \t]*$/)
+              if (f) found = 1
+              next
+            }
+            /^\[[^]]+\]: / { next }
+            f { print }
+            END { exit !found }
+          ' CHANGELOG.md > "$NOTES"; then
+            echo "CHANGELOG.md has no '## [$VERSION] - YYYY-MM-DD' section." >&2
+            exit 1
+          fi
+          if ! grep -q '[^[:space:]]' "$NOTES"; then
+            echo "The CHANGELOG.md section for $VERSION is empty." >&2
+            exit 1
+          fi
+
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release $TAG already exists - nothing to do."
+            exit 0
+          fi
+          # Prereleases (any -suffix before +build) never take the Latest
+          # badge. A stable version takes it only when it is the highest
+          # stable v* tag, so a rerun of an older tag never steals it.
+          git fetch --quiet origin '+refs/tags/*:refs/tags/*'
+          case "${VERSION%%+*}" in
+            *-*)
+              FLAGS="--prerelease --latest=false"
+              ;;
+            *)
+              CORE="${VERSION%%+*}"
+              HIGHEST=$(git tag -l 'v*' | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+(\+[0-9A-Za-z.-]+)?$' | sed 's/^v//; s/+.*//' | sort -uV | tail -1)
+              LATEST=false
+              if [ "$CORE" = "$HIGHEST" ]; then LATEST=true; fi
+              FLAGS="--latest=$LATEST"
+              ;;
+          esac
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag $FLAGS \
+            --title "$TAG" --notes-file "$NOTES"

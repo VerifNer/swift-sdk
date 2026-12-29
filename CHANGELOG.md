@@ -9,6 +9,13 @@ any release may break).
 
 ### Added
 
+- Documentation: an integration guide in English and French
+  (`docs/integration.md`, `docs/integration.fr.md`), the reference of the
+  public API (`docs/reference.md`, `docs/reference.fr.md`), and an OWASP
+  MASVS self-assessment (`docs/security/masvs.md`). A release workflow: a
+  `v*` tag runs the tests and the release build again, checks the tag
+  against `VerifNerSDK.version` and this changelog, and creates the GitHub
+  Release from the version's section.
 - The guided flow: `VerifNerFlow` (SwiftUI) and `VerifNerViewController`
   (UIKit), with `VerifNerFlowOptions` and the callbacks `onComplete`,
   `onError` (`VerifNerFlowError`), `onStep` and `onExit`, the same as the

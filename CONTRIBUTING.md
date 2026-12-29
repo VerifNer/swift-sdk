@@ -85,3 +85,28 @@ is not obvious.
   the change is visible to integrators.
 - Follow the pull request template.
 - For a change to the public API or a new dependency, open an issue first.
+
+## Releasing
+
+Maintainers only. A version is a Git tag: Swift Package Manager resolves
+versions from the repository's tags, and there is no registry to publish to.
+
+1. In a pull request, set `VerifNerSDK.version` in
+   `Sources/VerifNer/Version.swift`, and turn `## [Unreleased]` in
+   `CHANGELOG.md` into `## [x.y.z] - YYYY-MM-DD`, with a new empty
+   `## [Unreleased]` above it. Update the version in the install lines of
+   `docs/integration.md` and `docs/integration.fr.md` if it changed. Before
+   a release, run the tests and the example app's flow on a physical iPhone,
+   including the chip step on a passport or ID card with a chip; nothing read
+   from it goes into the repository.
+2. Once it is merged, tag the merge commit and push the tag:
+   `git tag vX.Y.Z <merge commit> && git push origin vX.Y.Z`. Never move or
+   delete a pushed tag: Swift Package Manager remembers what a version
+   resolved to, and refuses a tag that changed.
+3. `.github/workflows/release.yml` runs the tests and the release build again
+   on the tagged commit, checks that the tag matches `VerifNerSDK.version`
+   and that `CHANGELOG.md` has a dated section for it, and creates the GitHub
+   Release from that section (a prerelease for `-alpha.N` and the like).
+
+For the first release, also replace the README's « In development » note and
+its install line, which point at the `main` branch.
