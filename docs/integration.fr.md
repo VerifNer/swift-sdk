@@ -464,17 +464,24 @@ VerifNerFlowOptions(
 )
 ```
 
-- **Les polices** doivent être dans votre application et déclarées sous
-  `UIAppFonts` (« Fonts provided by application ») dans l'`Info.plist`.
-  Donnez le nom de famille tel qu'iOS le connaît (`UIFont.familyNames`) ; le
-  parcours choisit la graisse la plus proche. Une famille introuvable laisse
-  la police du système.
+- **Les polices** : sans `fontFamily`, le parcours utilise Figtree, que le
+  SDK embarque avec sa licence (SIL Open Font License 1.1) ; rien à ajouter
+  à votre application. Votre propre famille doit être dans votre
+  application et déclarée sous `UIAppFonts` (« Fonts provided by
+  application ») dans l'`Info.plist`. Donnez le nom de famille tel qu'iOS le
+  connaît (`UIFont.familyNames`). Le parcours utilise deux graisses, normale
+  (400) pour le texte et medium (500) pour les titres et les boutons, et
+  prend la graisse la plus proche de votre famille. Une famille introuvable
+  laisse la police du système.
 - **`theme`** : `.auto` suit l'apparence claire ou sombre du téléphone.
 - **La personnalisation de la console** (offre Entreprise, réglée dans la
   console sous Personnalisation) arrive avec la session : logo, nom public,
   lien de confidentialité, textes de l'écran d'accueil, forme des boutons,
-  couleur d'accent et thème. Les couleurs de votre `appearance` s'appliquent
-  par-dessus sa couleur ; un thème réglé là l'emporte sur `theme`.
+  couleur d'accent et thème. Le logo est en haut de l'écran d'accueil
+  (l'initiale du nom public s'il n'y a pas de logo ; sans personnalisation,
+  une illustration d'une pièce et d'un visage). Les couleurs de votre
+  `appearance` s'appliquent par-dessus sa couleur ; un thème réglé là
+  l'emporte sur `theme`.
 
 ## Langues
 

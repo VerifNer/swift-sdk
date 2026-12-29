@@ -765,7 +765,7 @@ struct CameraScreen: View {
                 IconBtn(xml: VnIcons.back, label: flow.t(.back), onTap: onBack, color: white)
                     .frame(width: 44, alignment: .leading)
                 Txt(
-                    flow.t(texts.title), size: 17, weight: .bold, color: RGBA(rgb: 0xFFFFFF, alpha: 0xD9 / 255),
+                    flow.t(texts.title), size: 17, weight: .medium, color: RGBA(rgb: 0xFFFFFF, alpha: 0xD9 / 255),
                     align: .center, header: true
                 )
                 .frame(maxWidth: .infinity)
@@ -873,7 +873,7 @@ struct CameraScreen: View {
 
     private var statusLine: some View {
         let text = flow.t(model.state.status.text)
-        return Txt(text, size: 17, weight: .semibold, color: statusColor(model.state.status.tone), align: .center, height: 24)
+        return Txt(text, size: 17, color: statusColor(model.state.status.tone), align: .center, height: 24)
             .announcesChanges(text)
             .frame(maxWidth: 360, minHeight: 52, alignment: .top)
             .padding(.top, 16)
@@ -891,7 +891,7 @@ struct CameraScreen: View {
                                 .frame(width: 48, height: 48)
                                 .background(Circle().fill(RGBA(rgb: 0xFFFFFF, alpha: 0x24 / 255).color))
                             Txt(
-                                flow.t(.gallery), size: 12, weight: .semibold,
+                                flow.t(.gallery), size: 12,
                                 color: RGBA(rgb: 0xFFFFFF, alpha: 0xB3 / 255), maxLines: 1
                             )
                         }

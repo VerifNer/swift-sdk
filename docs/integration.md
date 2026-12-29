@@ -440,14 +440,20 @@ VerifNerFlowOptions(
 )
 ```
 
-- **Fonts** must be in your app and listed under `UIAppFonts` (« Fonts
-  provided by application ») in `Info.plist`. Give the family name as iOS
-  knows it (`UIFont.familyNames`); the flow picks the face of the closest
-  weight. A family it cannot find falls back to the system font.
+- **Fonts**: without `fontFamily` the flow uses Figtree, which the SDK
+  ships with its licence (SIL Open Font License 1.1); there is nothing to
+  add to your app. Your own family must be in your app and listed under
+  `UIAppFonts` (« Fonts provided by application ») in `Info.plist`. Give the
+  family name as iOS knows it (`UIFont.familyNames`). The flow uses two
+  weights, regular (400) for text and medium (500) for titles and buttons,
+  and picks your family's face of the closest weight. A family it cannot
+  find falls back to the system font.
 - **`theme`**: `.auto` follows the phone's light or dark appearance.
 - **The console's branding** (Entreprise plan, set in the console under
   Personnalisation) comes with the session: logo, public name, privacy link,
-  texts of the welcome screen, button shape, accent colour and theme. Your
+  texts of the welcome screen, button shape, accent colour and theme. The
+  logo tops the welcome screen (the public name's initial when there is no
+  logo; without branding, an illustration of a card and a face). Your
   `appearance` colours apply over its colour; a theme set there wins over
   `theme`.
 

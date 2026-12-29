@@ -190,7 +190,7 @@ the console's branding (Entreprise).
 |---|---|---|
 | `colors` | [`AppearanceColors`](#appearancecolors)`?` | The light theme's colours, and the dark theme's when `darkColors` is not set |
 | `darkColors` | `AppearanceColors?` | The dark theme's colours |
-| `fontFamily` | `String?` | A font family your app registers (`UIAppFonts`); the face of the closest weight is used. Not found: the system font |
+| `fontFamily` | `String?` | A font family your app registers (`UIAppFonts`); the face closest to the flow's two weights (regular 400, medium 500) is used. Not set: Figtree, shipped with the SDK. Not found: the system font |
 | `headingFontFamily` | `String?` | Screen titles; `fontFamily` when not set |
 
 `init(colors:darkColors:fontFamily:headingFontFamily:)`, every argument
@@ -240,7 +240,7 @@ optional.
 | `color` | `#RRGGBB`: buttons, progress, selection, accents. Any other value is ignored |
 | `radius` | `pill`, `soft` or `square` |
 | `theme` | `light` or `dark` |
-| `logo` | A `data:image/…;base64,` URL or an `https://` link, shown on the welcome screen. Anything else is not shown |
+| `logo` | A `data:image/…;base64,` URL or an `https://` link, shown at the top of the welcome screen. Anything else is not shown. Without a logo, the initial of `appName`; without branding, an illustration |
 | `titleColor` | Titles in `color` |
 | `showWelcome` | Show the welcome screen |
 | `showProgress` | Show the progress bar |

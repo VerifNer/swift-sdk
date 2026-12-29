@@ -63,3 +63,11 @@ when the camera opens.
 ## Licence
 
 [MIT](./LICENSE).
+
+Third-party files shipped in the package:
+
+- [Figtree](https://github.com/erikdkennedy/figtree), the flow's font when
+  the app gives none (regular and medium):
+  [SIL Open Font License 1.1](./Sources/VerifNer/Resources/Fonts/OFL.txt).
+- pico's face cascade (`facefinder`):
+  [MIT](./Sources/VerifNer/Resources/facefinder.LICENSE).

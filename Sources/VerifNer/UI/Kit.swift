@@ -260,7 +260,7 @@ struct ActionButton: View {
                 } else if let icon {
                     Ico(icon, width: 21, color: fg)
                 }
-                Txt(label, size: 17.5, weight: .bold, color: fg, align: .center)
+                Txt(label, size: 17.5, weight: .medium, color: fg, align: .center)
             }
             .padding(.horizontal, 18)
             .padding(.vertical, 8)
@@ -283,7 +283,7 @@ struct Secured: View {
             HStack(spacing: 6) {
                 Txt(flow.t(.secured), size: 14, color: p.soft, maxLines: 1)
                 Ico(mark, width: 14, height: 16, color: p.text)
-                Txt("VerifNer", size: 14, weight: .bold, maxLines: 1)
+                Txt("VerifNer", size: 14, weight: .medium, maxLines: 1)
             }
             .frame(maxWidth: .infinity)
             .accessibilityElement(children: .combine)
@@ -359,7 +359,7 @@ struct Consent: View {
             Txt(line.text, size: 14, color: p.mid, align: .center, height: 20)
             if let link = line.link {
                 Tap(onTap: { open(link.url) }, pressedOpacity: 0.6, link: true) {
-                    Txt(link.label, size: 14, weight: .medium, color: p.acc, align: .center, height: 20, underline: true)
+                    Txt(link.label, size: 14, color: p.acc, align: .center, height: 20, underline: true)
                         .hitSlop(12)
                 }
             }
@@ -402,7 +402,6 @@ struct Tips: View {
                     Txt(
                         flow.t(item.line),
                         size: remind ? 16.5 : 17,
-                        weight: remind ? .medium : .semibold,
                         color: remind ? p.mid : p.text
                     )
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -443,7 +442,7 @@ struct SectionLabel: View {
     init(_ text: String) { self.text = text }
 
     var body: some View {
-        Txt(text.uppercased(), size: 13, weight: .bold, color: flow.palette.soft, letterSpacing: 0.9)
+        Txt(text.uppercased(), size: 13, weight: .medium, color: flow.palette.soft, letterSpacing: 0.9)
             .padding(.top, 28)
             .padding(.bottom, 10)
     }
@@ -556,14 +555,14 @@ struct Screen<Content: View, Foot: View>: View {
                     VStack(alignment: centred ? .center : .leading, spacing: 0) {
                         if let title {
                             Txt(
-                                title, size: 27, weight: .bold, color: p.titleColor,
+                                title, size: 27, weight: .medium, color: p.titleColor,
                                 align: centred ? .center : .leading, height: 32, letterSpacing: -0.6, header: true
                             )
                             .frame(maxWidth: .infinity, alignment: centred ? .center : .leading)
                         }
                         if let help {
                             Txt(
-                                help, size: 17, weight: .medium, color: p.mid,
+                                help, size: 17, color: p.mid,
                                 align: centred ? .center : .leading, height: 25
                             )
                             .frame(maxWidth: .infinity, alignment: centred ? .center : .leading)
@@ -618,8 +617,8 @@ struct Headline: View {
     var body: some View {
         let p = flow.palette
         VStack(spacing: 0) {
-            Txt(title, size: 27, weight: .bold, color: p.titleColor, align: .center, height: 32, letterSpacing: -0.6, header: true)
-            Txt(help, size: 17, weight: .medium, color: p.mid, align: .center, height: 25)
+            Txt(title, size: 27, weight: .medium, color: p.titleColor, align: .center, height: 32, letterSpacing: -0.6, header: true)
+            Txt(help, size: 17, color: p.mid, align: .center, height: 25)
                 .padding(.top, 10)
         }
     }
@@ -708,8 +707,29 @@ func logoSource(_ uri: String?) -> LogoSource? {
     return .remote(url)
 }
 
+/// What tops the welcome screen.
+enum LogoArt: Equatable {
+    /// The organisation's logo (Entreprise branding).
+    case image(LogoSource)
+    /// The first letter of its public name, on the accent, when it has no
+    /// logo.
+    case initial(String)
+    /// No branding: `welcomeIllustration`, drawn without a card.
+    case illustration
+}
+
+/// The logo when its URL is one shown, else the name's initial, else the
+/// illustration.
+func logoArt(uri: String?, name: String?) -> LogoArt {
+    if let source = logoSource(uri) { return .image(source) }
+    if let first = name?.trimmingCharacters(in: .whitespacesAndNewlines).first {
+        return .initial(String(first).uppercased())
+    }
+    return .illustration
+}
+
 /// The organisation's logo (Entreprise branding), its initial, or the
-/// VerifNer mark.
+/// welcome illustration.
 struct Logo: View {
     /// An https or data URL.
     var uri: String?
@@ -720,36 +740,39 @@ struct Logo: View {
 
     var body: some View {
         let p = flow.palette
-        let initial = name?.trimmingCharacters(in: .whitespacesAndNewlines).first.map { String($0).uppercased() }
-        Group {
-            if let source = logoSource(uri) {
-                Group {
-                    switch source {
-                    case let .data(data):
-                        if let image = UIImage(data: data) {
-                            Image(uiImage: image).resizable().scaledToFit()
-                        }
-                    case let .remote(url):
-                        AsyncImage(url: url) { phase in
-                            if let image = phase.image { image.resizable().scaledToFit() }
-                        }
+        switch logoArt(uri: uri, name: name) {
+        case let .image(source):
+            Group {
+                switch source {
+                case let .data(data):
+                    if let image = UIImage(data: data) {
+                        Image(uiImage: image).resizable().scaledToFit()
+                    }
+                case let .remote(url):
+                    AsyncImage(url: url) { phase in
+                        if let image = phase.image { image.resizable().scaledToFit() }
                     }
                 }
-                .frame(width: 200, height: 64)
-                .accessibilityElement()
-                .accessibilityAddTraits(.isImage)
-                .accessibilityLabel(name ?? "")
-            } else if let initial {
-                Txt(initial, size: 24, weight: .bold, color: p.onAcc)
-                    .frame(width: 56, height: 56)
-                    .background(Circle().fill(p.acc.color))
-            } else {
-                Ico(mark, width: 56, height: 62, color: p.text)
-                    .accessibilityHidden(true)
             }
+            .frame(width: 200, height: 64)
+            .accessibilityElement()
+            .accessibilityAddTraits(.isImage)
+            .accessibilityLabel(name ?? "")
+            .padding(.top, 12)
+            .padding(.bottom, 20)
+        case let .initial(initial):
+            Txt(initial, size: 24, weight: .medium, color: p.onAcc)
+                .frame(width: 56, height: 56)
+                .background(Circle().fill(p.acc.color))
+                .padding(.top, 12)
+                .padding(.bottom, 20)
+        case .illustration:
+            // The drawing area of the other screens' illustrations, without
+            // their card. Decoration: the title says what happens.
+            Ico(welcomeIllustration, width: 224, height: 140)
+                .accessibilityHidden(true)
+                .padding(.bottom, 14)
         }
-        .padding(.top, 12)
-        .padding(.bottom, 20)
     }
 }
 

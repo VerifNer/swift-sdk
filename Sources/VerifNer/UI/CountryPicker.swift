@@ -138,7 +138,7 @@ struct Flag: View {
                 disc(p)
             case .none:
                 disc(p).overlay(
-                    Txt(countryOf(code)?.alpha2 ?? code, size: size * 0.38, weight: .bold, color: p.mid, letterSpacing: 0.3, maxLines: 1)
+                    Txt(countryOf(code)?.alpha2 ?? code, size: size * 0.38, weight: .medium, color: p.mid, letterSpacing: 0.3, maxLines: 1)
                         .accessibilityHidden(true)
                 )
             }
@@ -240,7 +240,7 @@ struct CountryPicker: View {
                 ForEach(keyed, id: \.id) { item in
                     switch item.entry {
                     case let .label(c):
-                        Txt(flow.t(c).uppercased(), size: 13, weight: .bold, color: p.soft, letterSpacing: 0.9)
+                        Txt(flow.t(c).uppercased(), size: 13, weight: .medium, color: p.soft, letterSpacing: 0.9)
                             .padding(.bottom, 6)
                             .frame(maxWidth: .infinity, minHeight: Self.label, maxHeight: Self.label, alignment: .bottomLeading)
                     case let .country(code):
@@ -261,7 +261,7 @@ struct CountryPicker: View {
         return Tap(onTap: { onPick(code) }, label: name, pressedColor: p.surface, cornerRadius: 10, selected: on) {
             HStack(spacing: 14) {
                 Flag(code: code, base: flags, store: store)
-                Txt(name, size: 16.5, weight: on ? .bold : .regular, maxLines: 1)
+                Txt(name, size: 16.5, weight: on ? .medium : .regular, maxLines: 1)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 if on {
                     Ico(VnIcons.check, width: 20, color: p.acc)

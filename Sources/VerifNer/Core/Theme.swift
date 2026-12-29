@@ -223,7 +223,8 @@ public struct Appearance: Sendable, Equatable {
     public var colors: AppearanceColors?
     /// Used in the dark theme.
     public var darkColors: AppearanceColors?
-    /// A font family the app registers (`UIAppFonts`), with its weights.
+    /// A font family the app registers (`UIAppFonts`), with its regular
+    /// and medium weights. Figtree, shipped with the SDK, when not set.
     public var fontFamily: String?
     /// Screen titles; `fontFamily` when not set.
     public var headingFontFamily: String?

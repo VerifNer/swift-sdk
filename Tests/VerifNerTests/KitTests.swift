@@ -2,6 +2,7 @@
 // UI/ThemeBridge.swift). The Flutter SDK tests the same through its widget
 // tests; these check the numbers directly, and draw a few views on the
 // simulator to see the colours land.
+import CoreText
 import SwiftUI
 import UIKit
 import XCTest
@@ -116,20 +117,83 @@ final class KitTests: XCTestCase {
     }
 
     @MainActor
-    func testAFamilyTheAppDidNotRegisterFallsBackToTheSystemFont() {
-        let system = UIFont.systemFont(ofSize: 16, weight: .bold)
-        for family in [nil, "", "No Such Family"] {
-            let f = flowFont(family: family, size: 16, weight: .bold)
-            XCTAssertEqual(f.familyName, system.familyName)
-            XCTAssertEqual(f.pointSize, 16)
+    func testWithoutAFamilyTheFlowUsesTheFigtreeItShips() throws {
+        // What the flow passes when the app gives no `Appearance.fontFamily`.
+        XCTAssertNil(FlowScope(palette: light(), lang: .fr).fontFamily)
+        for family in [nil, ""] {
+            let regular = flowFont(family: family, size: 16, weight: .regular)
+            XCTAssertEqual(regular.familyName, "Figtree")
+            XCTAssertEqual(regular.fontName, "Figtree-Regular")
+            XCTAssertEqual(regular.pointSize, 16)
+            XCTAssertEqual(flowFont(family: family, size: 16, weight: .medium).fontName, "Figtree-Medium")
         }
+        // The two faces travel with their licence.
+        for (name, ext) in [("Figtree-Regular", "ttf"), ("Figtree-Medium", "ttf"), ("OFL", "txt")] {
+            XCTAssertNotNil(Bundle.module.url(forResource: name, withExtension: ext, subdirectory: "Fonts"), name)
+        }
+        // Registering them again (an app that ships Figtree too) changes
+        // nothing.
+        let url = try XCTUnwrap(Bundle.module.url(forResource: "Figtree-Medium", withExtension: "ttf", subdirectory: "Fonts"))
+        XCTAssertFalse(CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil))
+        XCTAssertEqual(flowFont(family: nil, size: 16, weight: .medium).fontName, "Figtree-Medium")
+    }
+
+    @MainActor
+    func testTheAppsFamilyWinsAndOneItDidNotRegisterFallsBackToTheSystemFont() {
         // A family iOS has: its face nearest the weight.
-        let bold = flowFont(family: "Helvetica Neue", size: 16, weight: .bold)
-        XCTAssertEqual(bold.familyName, "Helvetica Neue")
-        XCTAssertTrue(bold.fontName.contains("Bold"), bold.fontName)
-        XCTAssertFalse(bold.fontName.contains("Italic"), bold.fontName)
+        let medium = flowFont(family: "Helvetica Neue", size: 16, weight: .medium)
+        XCTAssertEqual(medium.familyName, "Helvetica Neue")
+        XCTAssertEqual(medium.fontName, "HelveticaNeue-Medium")
         let regular = flowFont(family: "Helvetica Neue", size: 16, weight: .regular)
         XCTAssertEqual(regular.fontName, "HelveticaNeue")
+        let system = UIFont.systemFont(ofSize: 16, weight: .medium)
+        let unknown = flowFont(family: "No Such Family", size: 16, weight: .medium)
+        XCTAssertEqual(unknown.familyName, system.familyName)
+        XCTAssertEqual(unknown.pointSize, 16)
+    }
+
+    @MainActor
+    func testTitlesAndButtonsAreMediumAndEverythingElseRegular() {
+        // Two steps thinner than before: bold is medium, semibold and
+        // medium are regular.
+        let headline = texts(in: Headline(title: "Titre", help: "Aide"))
+        XCTAssertEqual(headline.map(\.text), ["Titre", "Aide"])
+        XCTAssertEqual(headline.map(\.weight), [.medium, .regular])
+        let button = texts(in: ActionButton(label: "Continuer", onTap: {}))
+        XCTAssertEqual(Set(button.map(\.text)), ["Continuer"])
+        XCTAssertEqual(Set(button.map(\.weight)), [.medium])
+        XCTAssertEqual(texts(in: SectionLabel("Pays")).map(\.weight), [.medium])
+        let secured = texts(in: Secured())
+        XCTAssertEqual(secured.map(\.text), [Copy.secured.fr, "VerifNer"])
+        XCTAssertEqual(secured.map(\.weight), [.regular, .medium])
+    }
+
+    func testTheWelcomeShowsTheIllustrationUnlessTheBrandingHasALogoOrAName() {
+        XCTAssertEqual(logoArt(uri: nil, name: nil), .illustration)
+        XCTAssertEqual(logoArt(uri: "http://example.com/logo.png", name: "  "), .illustration)
+        XCTAssertEqual(logoArt(uri: nil, name: " banque Exemple"), .initial("B"))
+        XCTAssertEqual(logoArt(uri: "javascript:alert(1)", name: "Banque"), .initial("B"))
+        XCTAssertEqual(
+            logoArt(uri: "https://example.com/logo.png", name: "Banque"),
+            .image(.remote(URL(string: "https://example.com/logo.png")!))
+        )
+    }
+
+    @MainActor
+    func testTheIllustrationTakesTheMarksPlaceWithoutACardAndTheBrandingKeepsItsOwn() {
+        let plain = icons(in: Logo())
+        XCTAssertEqual(plain.map(\.xml), [welcomeIllustration])
+        XCTAssertEqual(plain.first?.width, 224)
+        XCTAssertEqual(plain.first?.height, 140)
+        // No card behind it, unlike the other screens' `Illustration`.
+        XCTAssertFalse(viewParts(Logo()).contains { $0 is Illustration })
+        let initial = Logo(name: "Banque Exemple")
+        XCTAssertTrue(icons(in: initial).isEmpty)
+        XCTAssertEqual(texts(in: initial).map(\.text), ["B"])
+        XCTAssertEqual(texts(in: initial).map(\.weight), [.medium])
+        XCTAssertTrue(icons(in: Logo(uri: "data:image/png;base64,AAEC", name: "Banque")).isEmpty)
+        // The « Sécurisé par VerifNer » line keeps the mark.
+        XCTAssertEqual(icons(in: Secured()).map(\.xml), [mark])
     }
 
     func testTheConsentLineNamesTheOrganisationAndOnlyLinksHttps() {

@@ -353,7 +353,7 @@ struct ChipStep: View {
     private var noteLine: some View {
         if let note = model.state.note {
             let text = flow.t(note)
-            Txt(text, size: 17, weight: .medium, color: flow.palette.bad, height: 25)
+            Txt(text, size: 17, color: flow.palette.bad, height: 25)
                 .announcesChanges(text)
                 .padding(.top, 10)
         }

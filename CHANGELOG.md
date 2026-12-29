@@ -12,6 +12,22 @@ any release may break).
 - A close button on the first screen, top left where later screens have
   back, when the app gives `onExit`: until now only a swipe from the left
   edge left the welcome screen.
+- The package ships Figtree (regular and medium, SIL Open Font License 1.1,
+  its licence beside the files in `Resources/Fonts`), registered for the
+  app's process when the flow first draws text.
+
+### Changed
+
+- The flow's font is Figtree when the app gives no
+  `Appearance.fontFamily`, instead of the system font. A family the app
+  gives still wins.
+- Text is two steps thinner: titles and buttons are medium (500) instead of
+  bold, everything else regular (400) instead of semibold or medium. This
+  applies to the app's own font too.
+- Without branding, the welcome screen opens on an illustration (a card and
+  a face in the scan frame) instead of the VerifNer mark, which stays in the
+  « Sécurisé par VerifNer » line. A branding logo, or the initial of its
+  public name, keeps its place.
 
 ## [0.1.0-alpha.1] - 2026-12-29
 

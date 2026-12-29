@@ -195,7 +195,7 @@ et la forme des boutons viennent de la personnalisation de la console
 |---|---|---|
 | `colors` | [`AppearanceColors`](#appearancecolors)`?` | Les couleurs du thème clair, et du thème sombre quand `darkColors` n'est pas fixé |
 | `darkColors` | `AppearanceColors?` | Les couleurs du thème sombre |
-| `fontFamily` | `String?` | Une famille de polices que votre application déclare (`UIAppFonts`) ; la graisse la plus proche est utilisée. Introuvable : la police du système |
+| `fontFamily` | `String?` | Une famille de polices que votre application déclare (`UIAppFonts`) ; la graisse la plus proche des deux du parcours (normale 400, medium 500) est utilisée. Non fixé : Figtree, embarquée par le SDK. Introuvable : la police du système |
 | `headingFontFamily` | `String?` | Les titres des écrans ; `fontFamily` si non fixé |
 
 `init(colors:darkColors:fontFamily:headingFontFamily:)`, chaque argument
@@ -246,7 +246,7 @@ sont facultatifs.
 | `color` | `#RRGGBB` : boutons, progression, sélection, accents. Toute autre valeur est ignorée |
 | `radius` | `pill`, `soft` ou `square` |
 | `theme` | `light` ou `dark` |
-| `logo` | Une URL `data:image/…;base64,` ou un lien `https://`, affiché sur l'écran d'accueil. Tout le reste n'est pas affiché |
+| `logo` | Une URL `data:image/…;base64,` ou un lien `https://`, affiché en haut de l'écran d'accueil. Tout le reste n'est pas affiché. Sans logo, l'initiale de `appName` ; sans personnalisation, une illustration |
 | `titleColor` | Les titres dans `color` |
 | `showWelcome` | Afficher l'écran d'accueil |
 | `showProgress` | Afficher la barre de progression |
