@@ -24,7 +24,7 @@ Assessed: the source of `0.1.0-alpha.1`, before its release.
 | PLATFORM   | Addressed                                           | Nothing                                                             |
 | CODE       | Addressed                                           | Keep the SDK and its dependency up to date                          |
 | RESILIENCE | Outside the L1 profile, and outside the SDK's design | Nothing for L1                                                      |
-| PRIVACY    | Addressed, except the privacy manifest (open item)  | Its App Store privacy details; telling the person why they are verified |
+| PRIVACY    | Addressed; the manifest lists no collected data yet (open item) | Its App Store privacy details; telling the person why they are verified |
 
 ## MASVS-STORAGE
 
@@ -143,9 +143,9 @@ AUTH-3 (step-up authentication) is outside MAS-L1.
   fetches over HTTPS the country picker's flags (cdn.verifner.com unless
   `flagsUrl` says otherwise), a face cascade only if `faceModel` names a URL,
   and the logo of the console's branding when it is an `https://` link
-  rather than embedded data. The flags and that logo go through the system's
-  shared `URLSession` (the logo through SwiftUI's `AsyncImage`), which may
-  keep them in the app's URL cache: public images, sent without a token.
+  rather than embedded data. The flags use the same ephemeral session; that
+  logo goes through SwiftUI's `AsyncImage`, which may keep it in the app's
+  URL cache: a public image, sent without a token.
   There are no analytics, no crash reporting and no other endpoints.
 
 **NETWORK-2 (certificate pinning) is outside MAS-L1.** The SDK does not pin
@@ -244,12 +244,12 @@ any others. It cannot change a verdict.
 
 ## Open items
 
-- **Privacy manifest:** the package ships no `PrivacyInfo.xcprivacy` yet. It
-  reads `ProcessInfo.systemUptime` to time uploads and the camera, one of
-  Apple's required-reason APIs (system boot time). Until the package declares
-  it, an app submitted to the App Store declares it in its own manifest
-  (`NSPrivacyAccessedAPICategorySystemBootTime`, reason `35F9.1`).
-  NFCPassportReader ships its own manifest.
+- **Privacy manifest, collected data:** the package's `PrivacyInfo.xcprivacy`
+  declares no tracking and the one required-reason API it calls
+  (`ProcessInfo.systemUptime`, system boot time, reason `35F9.1`, to time
+  uploads and the camera). It does not yet list the data types the flow sends
+  to the API (photos of a document and a face); the app declares them in its
+  App Store privacy details. NFCPassportReader ships its own manifest.
 - **A killed app:** photos written just before the app is killed stay in the
   temporary directory until the next flow opens or the system clears it.
 - **Data Protection:** the photos get the app's default class, not

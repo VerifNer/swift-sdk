@@ -57,3 +57,5 @@ any release may break).
   guide, scaling to 1600 px and re-encoding to about 300 KB, the photo
   check's copy and the liveness frames. Apps need `NSCameraUsageDescription`
   in their `Info.plist`.
+- `PrivacyInfo.xcprivacy`: no tracking, and the one required-reason API the
+  package calls (system uptime, to time uploads and the camera).

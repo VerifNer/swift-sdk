@@ -61,12 +61,13 @@ final class FlagStore {
     private var done: [URL: SvgDrawing?] = [:]
     private var loads: [URL: Task<SvgDrawing?, Never>] = [:]
 
-    /// Fetches with `fetch`, by default URLSession within `flagTimeout`.
+    /// Fetches with `fetch`, by default the SDK's own ephemeral URLSession
+    /// within `flagTimeout`, so nothing lands in the app's disk cache.
     init(fetch: FlagFetch? = nil) {
         self.fetch = fetch ?? { url in
             var request = URLRequest(url: url)
             request.timeoutInterval = flagTimeout
-            let (body, response) = try await URLSession.shared.data(for: request)
+            let (body, response) = try await URLSessionTransport.session.data(for: request)
             return ((response as? HTTPURLResponse)?.statusCode ?? 0, body)
         }
     }

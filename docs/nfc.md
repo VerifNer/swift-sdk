@@ -147,9 +147,10 @@ to the upload, holding the files in base64 exactly as read
 signed. The SDK logs nothing and keeps nothing read from the chip;
 `ChipData` and `MrzKey` never print their values.
 
-NFCPassportReader writes its own steps to the unified log under the app's
-bundle identifier, at debug level, which the system does not keep, and with
-values redacted as private.
+NFCPassportReader writes to the unified log through Apple's `Logger`: its
+steps at info level, failures at error level, and values (the MRZ key, the
+session keys) at debug level only, which the system does not keep by
+default. `Logger` redacts them as private either way.
 
 ## How it is built
 
