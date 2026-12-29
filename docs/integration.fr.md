@@ -257,8 +257,9 @@ Quatre points à soigner :
   et se tient lui-même à l'écart de la barre d'état et de l'indicateur
   d'accueil.
 - **Le retour appartient au parcours.** Ses boutons retour et un glissement
-  depuis le bord gauche remontent les écrans ; sur le premier écran, le
-  glissement appelle `onExit`.
+  depuis le bord gauche remontent les écrans ; sur le premier écran, un
+  bouton fermer (en haut à gauche, à la place du retour des écrans
+  suivants) et le glissement appellent `onExit`.
 - **Retirer le parcours de l'écran le termine.** Un envoi en cours s'arrête
   et les photos sont supprimées. Si l'envoi avait déjà atteint VerifNer, la
   session peut tout de même aboutir : votre serveur l'apprend comme
@@ -348,7 +349,7 @@ Utilisez votre **clé de test**. Rien n'est conservé ni facturé.
 - [ ] Une session laissée ouverte 15 minutes finit sur « Session expirée »,
       et une nouvelle session marche.
 - [ ] Un glissement depuis le bord gauche revient en arrière, et sur le
-      premier écran quitte le parcours.
+      premier écran quitte le parcours, comme son bouton fermer.
 - [ ] Avec la puce : la puce d'un vrai passeport ou d'une vraie carte
       d'identité est lue.
 - [ ] Votre serveur décide à partir du webhook ou de la session, jamais à
@@ -379,7 +380,7 @@ Les quatre sont facultatifs et appelés sur l'acteur principal (main actor).
 | `onComplete(VerificationResult?)` | Les photos sont reçues, au moment où le dernier écran s'affiche. Une fois par parcours | Menez la personne vers un état d'attente. Le résultat (`id`, `verdict`, `score`, `documentType`, `latency`, `createdAt`) sert à l'affichage |
 | `onError(VerifNerFlowError)` | Chaque fois qu'un écran d'erreur s'affiche : `code` dit pourquoi, `message` est ce que la personne a lu | Journalisez `code`. Le parcours reste affiché et propose la suite possible |
 | `onStep(FlowStep)` | À chaque changement d'étape, à commencer par la première | Statistiques |
-| `onExit()` | La personne s'en va : « Fermer » sur le dernier écran ou un écran d'erreur, le bouton fermer d'une puce obligatoire que ce téléphone ne peut pas lire, ou un glissement depuis le bord gauche sur le premier écran, le dernier ou un écran d'erreur | Retirez le parcours de l'écran |
+| `onExit()` | La personne s'en va : le bouton fermer du premier écran, « Fermer » sur le dernier écran ou un écran d'erreur, le bouton fermer d'une puce obligatoire que ce téléphone ne peut pas lire, ou un glissement depuis le bord gauche sur le premier écran, le dernier ou un écran d'erreur | Retirez le parcours de l'écran |
 
 - **`onComplete(nil)`** : un essai a échoué sur le réseau, et le suivant a
   trouvé la session déjà terminée. Les photos sont passées, mais leur
@@ -398,11 +399,10 @@ Les quatre sont facultatifs et appelés sur l'acteur principal (main actor).
   `front`, `back`, `chip`, `selfie` (avec le mouvement de tête), `review`
   (le contrôle d'une photo), `uploading`, `result` et `error`, chaque fois
   que l'étape change. Revenir en arrière signale de nouveau l'étape.
-- **`onExit`** : sans lui, pas de bouton « Fermer », et un glissement sur le
-  premier écran ne fait rien ; votre application doit alors fermer le
-  parcours elle-même (depuis `onComplete`, par exemple). L'écran d'accueil
-  n'a pas de bouton fermer : c'est le glissement depuis le bord gauche qui
-  permet de le quitter.
+- **`onExit`** : sans lui, pas de bouton fermer sur le premier écran, pas de
+  bouton « Fermer », et un glissement sur le premier écran ne fait rien ;
+  votre application doit alors fermer le parcours elle-même (depuis
+  `onComplete`, par exemple).
 
 ## Options
 

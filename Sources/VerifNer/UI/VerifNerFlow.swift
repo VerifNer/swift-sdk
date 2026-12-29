@@ -165,8 +165,9 @@ public struct VerifNerFlow: View {
     /// - `onError`: an error screen was shown. The flow stays up and offers
     ///   what can be done next.
     /// - `onStep`: each step change, for analytics.
-    /// - `onExit`: leave the flow. Shows a close button on the last screen
-    ///   and on errors, and is called by back on the first screen.
+    /// - `onExit`: leave the flow. Shows a close button on the first screen,
+    ///   the last screen and errors, and is called by back on the first
+    ///   screen.
     public init(
         sessionId: String,
         clientToken: String,
@@ -572,6 +573,12 @@ final class FlowModel: ObservableObject {
         return true
     }
 
+    /// The page shown is the first and the app can take the person back:
+    /// it shows a close button where later pages have back.
+    var exitsFromHere: Bool {
+        at.overlay == nil && history.isEmpty && callbacks.onExit != nil
+    }
+
     /// The flow handles back: else the app's own back applies.
     var handlesBack: Bool {
         at.overlay != nil || !history.isEmpty || callbacks.onExit != nil
@@ -922,7 +929,7 @@ private struct FlowBody: View {
                 onClose: close
             )
         case nil:
-            page
+            page.environment(\.flowExit, model.exitsFromHere ? FlowExit { [model] in model.callbacks.onExit?() } : nil)
         }
     }
 

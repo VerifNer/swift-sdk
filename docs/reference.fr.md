@@ -61,7 +61,7 @@ public init(
 | `onComplete` | Les photos sont reçues, au moment où le dernier écran s'affiche ; une fois par parcours. Résultat `nil` : les photos sont passées mais la réponse s'est perdue sur le réseau. Pour l'affichage seulement |
 | `onError` | Un écran d'erreur a été affiché : [`VerifNerFlowError`](#verifnerflowerror) |
 | `onStep` | Chaque changement de [`FlowStep`](#flowstep), à commencer par le premier |
-| `onExit` | La personne s'en va. S'il est donné, il ajoute « Fermer » sur le dernier écran et sur les écrans d'erreur, et un glissement depuis le bord gauche sur le premier écran l'appelle |
+| `onExit` | La personne s'en va. S'il est donné, il ajoute un bouton fermer sur le premier écran (à la place du retour des écrans suivants) et « Fermer » sur le dernier écran et sur les écrans d'erreur, et un glissement depuis le bord gauche sur le premier écran l'appelle |
 
 Le parcours lit la session une fois : pour une autre session, affichez un
 nouveau parcours (un nouvel élément de `fullScreenCover`, ou

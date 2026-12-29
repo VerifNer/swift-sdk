@@ -490,6 +490,25 @@ final class FlowWidgetTests: XCTestCase {
         XCTAssertFalse(without.model.handlesBack, "without onExit the app's own back applies")
     }
 
+    @MainActor
+    func testTheFirstScreenOffersCloseOnlyWhenTheAppCanTakeIt() async throws {
+        let h = try Harness(self, [.reply(200, session())])
+        try await h.start()
+        XCTAssertEqual(h.model.at.page, .welcome)
+        XCTAssertTrue(h.model.exitsFromHere, "close where later pages have back")
+        h.model.show(h.model.firstPage)
+        XCTAssertFalse(h.model.exitsFromHere, "the next page has back instead")
+
+        let branded = try Harness(self, [.reply(200, session(branding: ["show_welcome": false]))], documentType: nil)
+        try await branded.start()
+        XCTAssertEqual(branded.model.at.page, .document)
+        XCTAssertTrue(branded.model.exitsFromHere, "without the welcome, the documents are the first page")
+
+        let without = try Harness(self, [.reply(200, session())], exit: false)
+        try await without.start()
+        XCTAssertFalse(without.model.exitsFromHere, "nothing to close to without onExit")
+    }
+
     // MARK: Retry
 
     @MainActor

@@ -61,7 +61,7 @@ public init(
 | `onComplete` | The photos were received, as the last screen shows; once per flow. `nil` result: the photos went through but the answer was lost on the network. For display only |
 | `onError` | An error screen was shown: [`VerifNerFlowError`](#verifnerflowerror) |
 | `onStep` | Each change of [`FlowStep`](#flowstep), starting with the first |
-| `onExit` | The person leaves. Given, it adds « Fermer » on the last screen and on error screens, and a swipe from the left edge on the first screen calls it |
+| `onExit` | The person leaves. Given, it adds a close button on the first screen (where later screens have back) and « Fermer » on the last screen and on error screens, and a swipe from the left edge on the first screen calls it |
 
 The flow reads the session once: for another session, show a new flow (a new
 `fullScreenCover` item, or `.id(sessionId)`). Taking it off the screen ends

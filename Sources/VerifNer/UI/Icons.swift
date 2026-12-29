@@ -12,6 +12,7 @@ private func icon(_ body: String) -> String {
 
 /// The icons. Each name says what it is.
 enum VnIcons {
+    static let close = icon(#"<path d="M18 6 6 18M6 6l12 12"/>"#)
     static let back = icon(#"<path d="m15 18-6-6 6-6"/>"#)
     static let globe = icon(#"<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>"#)
     static let clock = icon(#"<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>"#)

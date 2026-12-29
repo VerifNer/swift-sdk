@@ -244,8 +244,8 @@ Four things to get right:
   flow paints its own background and keeps clear of the status bar and the
   home indicator itself.
 - **Back is the flow's.** Its back buttons and a swipe from the left edge
-  walk back through the screens; on the first screen the swipe calls
-  `onExit`.
+  walk back through the screens; on the first screen a close button
+  (top left, where later screens have back) and the swipe call `onExit`.
 - **Taking the flow off the screen ends it.** An upload in progress stops and
   the photos are deleted. If the upload had already reached VerifNer, the
   session may still complete: your server finds out as usual (step 5).
@@ -333,7 +333,7 @@ Check these before you call it done:
 - [ ] A session left open for 15 minutes ends on « Session expirée », and a
       new session works.
 - [ ] A swipe from the left edge goes back, and on the first screen leaves
-      the flow.
+      the flow, as its close button does.
 - [ ] With the chip on: the chip of a real passport or ID card is read.
 - [ ] Your server decides from the webhook or the session, never from
       `onComplete`.
@@ -360,7 +360,7 @@ All four are optional and called on the main actor.
 | `onComplete(VerificationResult?)` | The photos were received, as the last screen shows. Once per flow | Move the person to a waiting state. The result (`id`, `verdict`, `score`, `documentType`, `latency`, `createdAt`) is for display |
 | `onError(VerifNerFlowError)` | Each time an error screen shows: `code` says why, `message` is what the person read | Log `code`. The flow stays up and offers what can be done next |
 | `onStep(FlowStep)` | Each change of step, starting with the first | Analytics |
-| `onExit()` | The person leaves: « Fermer » on the last screen or an error screen, the close button of a required chip this phone cannot read, or a swipe from the left edge on the first screen, the last screen or an error screen | Take the flow off the screen |
+| `onExit()` | The person leaves: the close button of the first screen, « Fermer » on the last screen or an error screen, the close button of a required chip this phone cannot read, or a swipe from the left edge on the first screen, the last screen or an error screen | Take the flow off the screen |
 
 - **`onComplete(nil)`**: a try failed on the network, and the next one found
   the session already completed. The photos went through, but their answer
@@ -377,10 +377,9 @@ All four are optional and called on the main actor.
   `back`, `chip`, `selfie` (with the head turn), `review` (checking a photo),
   `uploading`, `result` and `error`, each time the step changes. Going back
   reports the step again.
-- **`onExit`**: without it there is no « Fermer » button, and a swipe on the
-  first screen does nothing, so your app must close the flow itself (from
-  `onComplete`, for example). The welcome screen has no close button: the
-  swipe from the left edge is how a person leaves it.
+- **`onExit`**: without it there is no close button on the first screen, no
+  « Fermer » button, and a swipe on the first screen does nothing, so your
+  app must close the flow itself (from `onComplete`, for example).
 
 ## Options
 

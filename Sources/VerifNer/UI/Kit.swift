@@ -502,6 +502,7 @@ struct Screen<Content: View, Foot: View>: View {
     let foot: Foot
 
     @Environment(\.flow) private var flow
+    @Environment(\.flowExit) private var exit
 
     init(
         share: Double,
@@ -535,6 +536,8 @@ struct Screen<Content: View, Foot: View>: View {
                 Group {
                     if let onBack {
                         IconBtn(xml: VnIcons.back, label: flow.t(.back), onTap: onBack)
+                    } else if let exit {
+                        IconBtn(xml: VnIcons.close, label: flow.t(.close), onTap: exit.run)
                     }
                 }
                 .frame(minWidth: 44, minHeight: 44, alignment: .leading)
