@@ -12,9 +12,12 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+# Intel runners: in December 2026 the arm64 macos-15 runners took none of
+# this repository's jobs ("capacity constraints"). Same OS image and Xcode;
+# move back to macos-15 once they are reliable.
 jobs:
   test:
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -56,7 +59,7 @@ jobs:
   # The example app, as an integrator builds it: the package by its local
   # path, and once more with the NFC reader on (Config/Example.xcconfig).
   example:
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -86,7 +89,7 @@ jobs:
 
   # The example's server: a macOS Swift package with its own tests.
   server:
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 15
     defaults:
       run:
