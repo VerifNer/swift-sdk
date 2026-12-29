@@ -52,9 +52,10 @@ behaviour one SDK has is one the other has. When you change one of them, say
 in the pull request whether the React Native and Flutter SDKs need the same
 change.
 
-The copy (`Sources/VerifNer/L10n/Copy.swift`) and the country table
-(`Sources/VerifNer/Core/CountryData.swift`) are generated from the React
-Native SDK's sources; never edit them by hand. After a change there, with
+The copy (`Sources/VerifNer/L10n/Copy.swift`), the country table
+(`Sources/VerifNer/Core/CountryData.swift`) and pico's face cascade
+(`Sources/VerifNer/Resources/facefinder`, with its licence) are generated from
+the React Native SDK's sources; never edit them by hand. After a change there, with
 both repositories side by side, run (Node 22.6 or later):
 
 ```sh

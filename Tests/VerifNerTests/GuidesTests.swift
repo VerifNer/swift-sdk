@@ -68,6 +68,19 @@ final class GuidesTests: XCTestCase {
         )
     }
 
+    func testTheFaceFrameIsWhatThePersonSeesOfACoverFittedImage() {
+        // A 4:3 portrait photo on a taller stage: the sides are hidden.
+        XCTAssertEqual(
+            visibleRegion(CGSize(width: 300, height: 500), CGSize(width: 960, height: 1280)),
+            CGRect(x: 96, y: 0, width: 768, height: 1280)
+        )
+        // A stage of the same shape: everything shows.
+        XCTAssertEqual(
+            visibleRegion(CGSize(width: 300, height: 400), CGSize(width: 960, height: 1280)),
+            CGRect(x: 0, y: 0, width: 960, height: 1280)
+        )
+    }
+
     func testFitWithinScalesTheLongEdgeDownNeverUp() {
         XCTAssertEqual(fitWithin(CGSize(width: 4000, height: 3000), 1600), CGSize(width: 1600, height: 1200))
         XCTAssertEqual(fitWithin(CGSize(width: 800, height: 600), 1600), CGSize(width: 800, height: 600))

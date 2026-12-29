@@ -1,14 +1,16 @@
 // Copies what the Swift SDK shares with the React Native SDK, so the two
-// cannot drift: the copy (French is the master) and the country table. Run
-// it after a change there:
+// cannot drift: the copy (French is the master), the country table and
+// pico's face cascade. Run it after a change there:
 //
 //   node tool/sync_from_react_native.mjs ../react-native-sdk
 //
 // Writes Sources/VerifNer/L10n/Copy.swift and
 // Sources/VerifNer/Core/CountryData.swift, plain Swift so the copy is
-// compiled and tested like the rest. The output is already formatted:
+// compiled and tested like the rest, and Sources/VerifNer/Resources/facefinder
+// (with its licence in facefinder.LICENSE). The output is already formatted:
 // running it twice changes nothing.
 // Needs Node 22.6 or later (it reads the TypeScript sources directly).
+import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -145,4 +147,21 @@ ${names.map(([, a2, fr, en]) => `    "${a2}": (${swift(fr.replace(/\\'/g, "'"))}
 ]
 `
 );
-console.log(`copy: ${keys} lines; countries: ${alpha3.length}, names: ${names.length}`);
+
+// ── Face cascade ──────────────────────────────────────────────────────────
+const data = readFileSync(src('core/facefinder-data.ts'), 'utf8');
+const b64 = data.match(/FACEFINDER_BASE64\s*=\s*\n?\s*'([^']+)'/)?.[1]
+  ?? [...data.matchAll(/'([A-Za-z0-9+/=]+)'/g)].map((m) => m[1]).join('');
+const cascade = Buffer.from(b64, 'base64');
+const header = data.split('\n').filter((l) => l.startsWith('//')).map((l) => l.replace(/^\/\/ ?/, ''));
+const sha = createHash('sha256').update(cascade).digest('hex');
+if (!header.join('\n').includes(sha))
+  throw new Error(`cascade sha256 ${sha} does not match the header`);
+writeFileSync(out('Sources/VerifNer/Resources/facefinder'), cascade);
+writeFileSync(
+  out('Sources/VerifNer/Resources/facefinder.LICENSE'),
+  header.slice(1).join('\n').trim() + '\n'
+);
+console.log(
+  `copy: ${keys} lines; countries: ${alpha3.length}, names: ${names.length}; cascade: ${cascade.length} bytes`
+);
