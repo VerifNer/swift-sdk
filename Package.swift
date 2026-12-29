@@ -29,6 +29,10 @@ let package = Package(
                 // in the React Native and Flutter SDKs.
                 .copy("Resources/facefinder"),
                 .copy("Resources/facefinder.LICENSE"),
+                // Apple's privacy manifest: no tracking, and the one
+                // required-reason API the package calls (system uptime,
+                // which times uploads and the camera).
+                .copy("Resources/PrivacyInfo.xcprivacy"),
             ]
         ),
         .target(

@@ -1,0 +1,25 @@
+// The example app's settings. Both can also be given on the command line:
+//   xcodebuild … VERIFNER_NFC=YES
+
+// The NFC chip reader. NO: the flow's chip step is skipped, and the app has
+// no NFC entitlement or usage text. YES: the app passes NFCChipReader() to the
+// flow, signs with Config/NFC.entitlements (the capability needs a paid Apple
+// Developer team) and uses Config/Info-NFC.plist, which adds the two NFC keys
+// of docs/nfc.md. Keep the two Info.plist files in step otherwise.
+VERIFNER_NFC = NO
+
+// The demo server as the phone sees it, until the developer panel sets
+// another. (`/$()/` keeps the slashes from starting a comment.)
+VERIFNER_SERVER_URL = http:/$()/localhost:3000
+
+VN_NFC_CONDITION_YES = VERIFNER_NFC
+VN_NFC_CONDITION_NO =
+SWIFT_ACTIVE_COMPILATION_CONDITIONS = $(inherited) $(VN_NFC_CONDITION_$(VERIFNER_NFC))
+
+VN_NFC_PLIST_YES = Config/Info-NFC.plist
+VN_NFC_PLIST_NO = Config/Info.plist
+INFOPLIST_FILE = $(VN_NFC_PLIST_$(VERIFNER_NFC))
+
+VN_NFC_ENTITLEMENTS_YES = Config/NFC.entitlements
+VN_NFC_ENTITLEMENTS_NO =
+CODE_SIGN_ENTITLEMENTS = $(VN_NFC_ENTITLEMENTS_$(VERIFNER_NFC))

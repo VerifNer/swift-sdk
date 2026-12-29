@@ -1,0 +1,291 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		4E5A00000000000000000014 /* VerifNer in Frameworks */ = {isa = PBXBuildFile; productRef = 4E5A00000000000000000016 /* VerifNer */; };
+		4E5A00000000000000000015 /* VerifNerNFC in Frameworks */ = {isa = PBXBuildFile; productRef = 4E5A00000000000000000017 /* VerifNerNFC */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		4E5A00000000000000000006 /* VerifNerExample.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = VerifNerExample.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4E5A00000000000000000007 /* Example.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Example.xcconfig; sourceTree = "<group>"; };
+		4E5A00000000000000000008 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		4E5A00000000000000000009 /* Info-NFC.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info-NFC.plist"; sourceTree = "<group>"; };
+		4E5A0000000000000000000A /* NFC.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = NFC.entitlements; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		4E5A00000000000000000005 /* VerifNerExample */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = VerifNerExample;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		4E5A00000000000000000012 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4E5A00000000000000000014 /* VerifNer in Frameworks */,
+				4E5A00000000000000000015 /* VerifNerNFC in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		4E5A00000000000000000002 = {
+			isa = PBXGroup;
+			children = (
+				4E5A00000000000000000005 /* VerifNerExample */,
+				4E5A00000000000000000004 /* Config */,
+				4E5A00000000000000000003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		4E5A00000000000000000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				4E5A00000000000000000006 /* VerifNerExample.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		4E5A00000000000000000004 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				4E5A00000000000000000007 /* Example.xcconfig */,
+				4E5A00000000000000000008 /* Info.plist */,
+				4E5A00000000000000000009 /* Info-NFC.plist */,
+				4E5A0000000000000000000A /* NFC.entitlements */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		4E5A00000000000000000010 /* VerifNerExample */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4E5A00000000000000000023 /* Build configuration list for PBXNativeTarget "VerifNerExample" */;
+			buildPhases = (
+				4E5A00000000000000000011 /* Sources */,
+				4E5A00000000000000000012 /* Frameworks */,
+				4E5A00000000000000000013 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				4E5A00000000000000000005 /* VerifNerExample */,
+			);
+			name = VerifNerExample;
+			packageProductDependencies = (
+				4E5A00000000000000000016 /* VerifNer */,
+				4E5A00000000000000000017 /* VerifNerNFC */,
+			);
+			productName = VerifNerExample;
+			productReference = 4E5A00000000000000000006 /* VerifNerExample.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		4E5A00000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2600;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					4E5A00000000000000000010 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = 4E5A00000000000000000020 /* Build configuration list for PBXProject "VerifNerExample" */;
+			developmentRegion = fr;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				fr,
+				en,
+				Base,
+			);
+			mainGroup = 4E5A00000000000000000002;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				4E5A00000000000000000018 /* XCLocalSwiftPackageReference ".." */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 4E5A00000000000000000003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				4E5A00000000000000000010 /* VerifNerExample */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		4E5A00000000000000000013 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		4E5A00000000000000000011 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		4E5A00000000000000000021 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ENABLE_MODULES = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		4E5A00000000000000000022 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ENABLE_MODULES = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		4E5A00000000000000000024 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4E5A00000000000000000007 /* Example.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.verifner.example;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_TREAT_WARNINGS_AS_ERRORS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		4E5A00000000000000000025 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4E5A00000000000000000007 /* Example.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.verifner.example;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_TREAT_WARNINGS_AS_ERRORS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		4E5A00000000000000000020 /* Build configuration list for PBXProject "VerifNerExample" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4E5A00000000000000000021 /* Debug */,
+				4E5A00000000000000000022 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		4E5A00000000000000000023 /* Build configuration list for PBXNativeTarget "VerifNerExample" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4E5A00000000000000000024 /* Debug */,
+				4E5A00000000000000000025 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		4E5A00000000000000000018 /* XCLocalSwiftPackageReference ".." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ..;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		4E5A00000000000000000016 /* VerifNer */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4E5A00000000000000000018 /* XCLocalSwiftPackageReference ".." */;
+			productName = VerifNer;
+		};
+		4E5A00000000000000000017 /* VerifNerNFC */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4E5A00000000000000000018 /* XCLocalSwiftPackageReference ".." */;
+			productName = VerifNerNFC;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 4E5A00000000000000000001 /* Project object */;
+}

@@ -48,8 +48,17 @@ present(flow, animated: true)
 `onComplete` means the photos were received, not that the person is
 verified: decide from the webhook or `GET /v1/sessions/:id` on your server.
 Add `NSCameraUsageDescription` to your `Info.plist`, or iOS closes the app
-when the camera opens. To read the document's chip, see
-[docs/nfc.md](./docs/nfc.md).
+when the camera opens.
+
+## Documentation
+
+- Integration guide: [English](./docs/integration.md),
+  [français](./docs/integration.fr.md)
+- Reference: [English](./docs/reference.md),
+  [français](./docs/reference.fr.md)
+- [Reading the document's chip (NFC)](./docs/nfc.md)
+- [OWASP MASVS self-assessment](./docs/security/masvs.md)
+- [`example/`](./example/README.md): an app and its server
 
 ## Licence
 
