@@ -10,6 +10,15 @@ let package = Package(
     products: [
         // Guided capture and the client-token calls. Apple's frameworks only.
         .library(name: "VerifNer", targets: ["VerifNer"]),
+        // The NFC chip reader, opt-in: an app that does not add this product
+        // gets no NFC code, entitlement or dependency. See docs/nfc.md.
+        .library(name: "VerifNerNFC", targets: ["VerifNerNFC"]),
+    ],
+    dependencies: [
+        // The same reader as the React Native and Flutter SDKs (CocoaPods
+        // `~> 2.1`, which resolves 2.3.1 today). 2.3.1 is the floor so the
+        // three SDKs read with the same code; 3.x changed the API.
+        .package(url: "https://github.com/AndyQ/NFCPassportReader.git", .upToNextMajor(from: "2.3.1")),
     ],
     targets: [
         .target(
@@ -22,10 +31,23 @@ let package = Package(
                 .copy("Resources/facefinder.LICENSE"),
             ]
         ),
+        .target(
+            name: "VerifNerNFC",
+            dependencies: [
+                "VerifNer",
+                .product(name: "NFCPassportReader", package: "NFCPassportReader"),
+            ],
+            path: "Sources/VerifNerNFC"
+        ),
         .testTarget(
             name: "VerifNerTests",
             dependencies: ["VerifNer"],
             path: "Tests/VerifNerTests"
+        ),
+        .testTarget(
+            name: "VerifNerNFCTests",
+            dependencies: ["VerifNerNFC", "VerifNer"],
+            path: "Tests/VerifNerNFCTests"
         ),
     ],
     swiftLanguageModes: [.v6]

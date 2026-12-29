@@ -1,0 +1,10 @@
+// Warnings are errors in this package's own targets, never in its
+// dependencies'. Xcode builds a remote package with SWIFT_SUPPRESS_WARNINGS =
+// YES, and swiftc refuses -warnings-as-errors next to -suppress-warnings, so a
+// plain SWIFT_TREAT_WARNINGS_AS_ERRORS=YES on the command line stops the build
+// in NFCPassportReader. Used by CI and the test command in CONTRIBUTING.md:
+//
+//   xcodebuild test -scheme VerifNer-Package -xcconfig tool/strict.xcconfig …
+SWIFT_TREAT_WARNINGS_AS_ERRORS = $(VN_STRICT_$(SWIFT_SUPPRESS_WARNINGS:default=NO))
+VN_STRICT_NO = YES
+VN_STRICT_YES = NO
