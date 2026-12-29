@@ -34,12 +34,13 @@ This is a Swift package with two products:
 You need Xcode 16 or newer. Then:
 
 ```sh
-swift build
-xcodebuild test -scheme VerifNer-Package \
-  -destination 'platform=iOS Simulator,name=iPhone 16'
+xcodebuild test -scheme VerifNer \
+  -destination 'platform=iOS Simulator,name=iPhone 17'
 ```
 
-Use any simulator you have. Changes that touch the camera or image processing
+Use any iPhone simulator you have (`xcrun simctl list devices available`).
+The package is iOS only: `swift build` on a Mac builds for macOS and is not a
+check. Changes that touch the camera or image processing
 must be tried on a physical iPhone: the simulator has no camera.
 
 ### Staying in step with the React Native SDK

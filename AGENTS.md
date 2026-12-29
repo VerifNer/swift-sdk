@@ -58,6 +58,7 @@ internet to read.
   discussion first.
 - Swift 6 language mode with strict concurrency; no `@unchecked Sendable`
   without a comment saying why it is safe.
-- Run `swift build` and the tests on an iOS simulator
-  (`xcodebuild test -scheme VerifNer-Package -destination 'platform=iOS Simulator,name=iPhone 16'`)
-  before opening a pull request.
+- Run the tests on an iOS simulator
+  (`xcodebuild test -scheme VerifNer -destination 'platform=iOS Simulator,name=iPhone 17'`,
+  any iPhone simulator will do) before opening a pull request. The package is
+  iOS only: `swift build` on a Mac is not a check.
