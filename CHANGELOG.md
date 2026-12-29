@@ -7,6 +7,8 @@ any release may break).
 
 ## [Unreleased]
 
+## [0.1.0-alpha.1] - 2026-12-29
+
 ### Added
 
 - Documentation: an integration guide in English and French
