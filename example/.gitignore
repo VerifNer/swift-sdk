@@ -1,0 +1,6 @@
+# The example builds against what the package resolves, like the package's
+# own CI: no lock file of its own.
+VerifNerExample.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/
+xcuserdata/
+.env
+.env.*
