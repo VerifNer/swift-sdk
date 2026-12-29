@@ -67,6 +67,22 @@ extension EnvironmentValues {
         get { self[FlowScopeKey.self] }
         set { self[FlowScopeKey.self] = newValue }
     }
+
+    /// Leaving the flow from its first page: a screen with no back button
+    /// shows a close button in its place.
+    var flowExit: FlowExit? {
+        get { self[FlowExitKey.self] }
+        set { self[FlowExitKey.self] = newValue }
+    }
+}
+
+/// What the first page's close button does: the app's `onExit`.
+struct FlowExit: Sendable {
+    let run: @MainActor @Sendable () -> Void
+}
+
+private struct FlowExitKey: EnvironmentKey {
+    static let defaultValue: FlowExit? = nil
 }
 
 // ── Corners ───────────────────────────────────────────────────────────────

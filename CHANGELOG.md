@@ -7,6 +7,12 @@ any release may break).
 
 ## [Unreleased]
 
+### Added
+
+- A close button on the first screen, top left where later screens have
+  back, when the app gives `onExit`: until now only a swipe from the left
+  edge left the welcome screen.
+
 ## [0.1.0-alpha.1] - 2026-12-29
 
 ### Added
