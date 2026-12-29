@@ -74,8 +74,10 @@ private func step(
 }
 
 @MainActor
+/// Turns until `condition` holds: the first window on a cold simulator can
+/// take many seconds to come up.
 private func waitUntil(_ what: String, _ condition: () -> Bool) async throws {
-    let end = Date().addingTimeInterval(5)
+    let end = Date().addingTimeInterval(60)
     while !condition() {
         if Date() > end {
             XCTFail("timed out waiting for \(what)")

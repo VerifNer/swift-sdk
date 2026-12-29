@@ -135,10 +135,12 @@ final class CountryPickerTests: XCTestCase {
         let picker = CountryPicker(
             share: 20, countries: countryCodes, current: "NER", flags: defaultFlagsUrl, onPick: { _ in }, store: store
         )
+        // Once Niger's flag is asked for, a moment for the other rows'.
         _ = renderView(
             picker.environment(\.flow, FlowScope(palette: palette(.light, systemDark: false), lang: .fr)),
             CGSize(width: 390, height: 844),
-            wait: 0.5
+            wait: 0.5,
+            until: { asked.urls.contains(URL(string: "https://cdn.verifner.com/flags/ne.svg")!) }
         )
         let urls = asked.urls
         XCTAssertTrue(urls.contains(URL(string: "https://cdn.verifner.com/flags/ne.svg")!), "\(urls)")

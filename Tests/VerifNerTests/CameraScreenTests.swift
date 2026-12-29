@@ -110,10 +110,12 @@ private final class Seen {
     var errors: [String] = []
 }
 
+/// Turns until `condition` holds: the first window on a cold simulator can
+/// take many seconds to come up, so the limit is generous.
 @MainActor
 private func waitUntil(
     _ what: String,
-    timeout: TimeInterval = 10,
+    timeout: TimeInterval = 60,
     _ condition: () -> Bool
 ) async throws {
     let end = Date().addingTimeInterval(timeout)

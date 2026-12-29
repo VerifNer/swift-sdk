@@ -11,6 +11,12 @@ import XCTest
 
 private func brand(_ j: [String: Any]) -> Branding { Branding(json: j) }
 
+/// Set from a callback on the main actor, read by the test.
+@MainActor
+private final class Flag {
+    var set = false
+}
+
 private func result(_ verdict: String) -> VerificationResult {
     VerificationResult(json: [
         "id": "vrf_test", "verdict": verdict, "score": 0.97, "document_type": "passport",
@@ -18,9 +24,18 @@ private func result(_ verdict: String) -> VerificationResult {
     ])
 }
 
-/// `view` laid out and drawn at `size`, one pixel a point.
+/// `view` laid out and drawn at `size`, one pixel a point. With `until`,
+/// the run loop turns until it holds (at most `timeout`), then `wait` more:
+/// the first window of a run on a cold simulator can take seconds to come
+/// up, so work started by the view is waited for, never timed.
 @MainActor
-func renderView<V: View>(_ view: V, _ size: CGSize, wait: TimeInterval = 0.05) -> UIImage {
+func renderView<V: View>(
+    _ view: V,
+    _ size: CGSize,
+    wait: TimeInterval = 0.05,
+    until: (() -> Bool)? = nil,
+    timeout: TimeInterval = 30
+) -> UIImage {
     let host = UIHostingController(rootView: view.frame(width: size.width, height: size.height))
     host.view.frame = CGRect(origin: .zero, size: size)
     let window = UIWindow(frame: host.view.frame)
@@ -28,6 +43,13 @@ func renderView<V: View>(_ view: V, _ size: CGSize, wait: TimeInterval = 0.05) -
     window.isHidden = false
     host.view.setNeedsLayout()
     host.view.layoutIfNeeded()
+    if let until {
+        let end = Date().addingTimeInterval(timeout)
+        while !until(), Date() < end {
+            RunLoop.main.run(until: Date().addingTimeInterval(0.02))
+        }
+        XCTAssertTrue(until(), "the view's work did not happen within \(timeout) s")
+    }
     RunLoop.main.run(until: Date().addingTimeInterval(wait))
     let format = UIGraphicsImageRendererFormat()
     format.scale = 1
@@ -310,11 +332,20 @@ final class ScreensTests: XCTestCase {
         let p = palette(.light, systemDark: false)
         let scope = FlowScope(palette: p, lang: .fr, showSecured: false)
         func buttons(_ answer: PrecheckAnswer?) -> (retake: [Int], confirm: [Int]) {
+            let asked = Flag()
             let view = Review(
                 share: 40, side: .front, image: shot, moved: false,
-                precheck: { answer }, onRetake: {}, onConfirm: {}
+                precheck: {
+                    asked.set = true
+                    return answer
+                },
+                onRetake: {}, onConfirm: {}
             )
-            let image = renderView(view.environment(\.flow, scope), CGSize(width: 390, height: 844), wait: 1)
+            // Once the check has answered, a moment for the screen to show it.
+            let image = renderView(
+                view.environment(\.flow, scope), CGSize(width: 390, height: 844),
+                wait: 0.5, until: { asked.set }
+            )
             // The two buttons share the foot's row: found from the bottom,
             // then sampled 10 points above their lower edge, below the
             // labels, near each one's outer side.
