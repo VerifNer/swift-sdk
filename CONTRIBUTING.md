@@ -1,0 +1,66 @@
+# Contributing
+
+Thank you for helping. Please read the [code of conduct](./CODE_OF_CONDUCT.md)
+first; it applies to every interaction with the project.
+
+## Protect private information
+
+Treat this repository as public. Do not include customer, prospect,
+organization, or contact names; email addresses; account, session,
+verification or key identifiers; client tokens or API keys; private support
+details; private tracker keys; or links to private repositories and internal
+tools in issues, pull requests, comments, commits, screenshots, logs, fixtures,
+or release notes. Never attach a photo of a real identity document or a real
+face, or data read from one: use a synthetic image or the ICAO specimen.
+Describe a report anonymously; if a maintainer needs more, they will ask for
+it by e-mail.
+
+Security issues follow [SECURITY.md](./SECURITY.md), never a public issue.
+
+## Development workflow
+
+This is a Swift package with two products:
+
+- `VerifNer` in `Sources/VerifNer/`: `API/` holds the client-token calls,
+  `Core/` the pure logic (retries, the liveness challenge, quality checks,
+  guides, the order of the screens, colours, countries, the face finder),
+  and the rest the camera, the photo crop and the screens. It depends on
+  Apple's frameworks only.
+- `VerifNerNFC` in `Sources/VerifNerNFC/`: the chip reader, on
+  NFCPassportReader. Apps that do not add this product get no NFC code.
+- Tests in `Tests/VerifNerTests/`, one file per module, under the same names
+  as the React Native SDK's.
+
+You need Xcode 16 or newer. Then:
+
+```sh
+swift build
+xcodebuild test -scheme VerifNer-Package \
+  -destination 'platform=iOS Simulator,name=iPhone 16'
+```
+
+Use any simulator you have. Changes that touch the camera or image processing
+must be tried on a physical iPhone: the simulator has no camera.
+
+### Staying in step with the React Native SDK
+
+The React Native SDK is the reference for behaviour: the client's retries and
+timeouts, the quality thresholds, the copy (French is the master) and the
+order of the screens. Its tests are ported here under the same names, so a
+behaviour one SDK has is one the other has. When you change one of them, say
+in the pull request whether the React Native and Flutter SDKs need the same
+change.
+
+### Commit messages
+
+A short first line saying what changes, in plain words, then the why when it
+is not obvious.
+
+### Sending a pull request
+
+- Keep it small and focused on one change.
+- Make sure the build and the tests pass.
+- Update the README and the `## [Unreleased]` section of `CHANGELOG.md` when
+  the change is visible to integrators.
+- Follow the pull request template.
+- For a change to the public API or a new dependency, open an issue first.
