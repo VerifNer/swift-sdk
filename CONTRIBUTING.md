@@ -52,6 +52,17 @@ behaviour one SDK has is one the other has. When you change one of them, say
 in the pull request whether the React Native and Flutter SDKs need the same
 change.
 
+The copy (`Sources/VerifNer/L10n/Copy.swift`) and the country table
+(`Sources/VerifNer/Core/CountryData.swift`) are generated from the React
+Native SDK's sources; never edit them by hand. After a change there, with
+both repositories side by side, run (Node 22.6 or later):
+
+```sh
+node tool/sync_from_react_native.mjs ../react-native-sdk
+```
+
+and commit what it wrote. Running it again must change nothing.
+
 ### Commit messages
 
 A short first line saying what changes, in plain words, then the why when it
