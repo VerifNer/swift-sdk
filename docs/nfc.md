@@ -53,10 +53,30 @@ iOS 15, iPhone 7 or later; no iPad.
 The package adds none of this to the app: entitlements and `Info.plist` are
 the app's.
 
+## In the flow
+
+Give the flow the reader and a policy:
+
+```swift
+import VerifNer
+import VerifNerNFC
+
+VerifNerFlow(
+    sessionId: id, clientToken: token,
+    options: VerifNerFlowOptions(nfc: .optional, chipReader: NFCChipReader())
+)
+```
+
+After the document photos, the chip step asks the API for the key in the
+photo that shows the MRZ (the passport's page, a card's back), else lets the
+person type it, then reads the chip. `.optional` skips the step on a phone
+without a reader and always lets the person go on without the chip;
+`.required` has no way round it, and a phone without a reader stops there.
+Without `chipReader` the phone counts as having no reader.
+
 ## Headless use
 
-The guided flow's chip step comes with the screens. Until then, or to build
-your own:
+To build your own screens:
 
 ```swift
 import VerifNer

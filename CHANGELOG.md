@@ -9,6 +9,15 @@ any release may break).
 
 ### Added
 
+- The guided flow: `VerifNerFlow` (SwiftUI) and `VerifNerViewController`
+  (UIKit), with `VerifNerFlowOptions` and the callbacks `onComplete`,
+  `onError` (`VerifNerFlowError`), `onStep` and `onExit`, the same as the
+  Flutter SDK's. Welcome, document and country, the camera with the photo
+  check, the back of a card, the chip step when a reader is given, the
+  selfie and its head-turn challenge, sending and the result, with every
+  error saying what to do next. The gallery (`gallery: true`) uses the
+  system's photo picker, which needs no permission. A swipe from the left
+  edge goes back.
 - `VerifNerClient`, the client-token calls without the interface: `session()`,
   `precheck(_:document:side:onTimeout:)`, `mrzKey(_:)` and
   `verify(_:options:)`, with the same retries and timeouts as the React Native

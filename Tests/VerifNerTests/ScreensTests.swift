@@ -3,7 +3,7 @@
 // tests: the Flutter tests drive the whole flow by tapping; here the
 // decisions each screen makes are checked directly, and each screen is
 // drawn once on the simulator. What only the flow decides (the path, the
-// steps reported, the session check) waits for the flow's port.
+// steps reported, the session check) is in FlowWidgetTests.
 import SwiftUI
 import UIKit
 import XCTest

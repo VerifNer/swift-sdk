@@ -9,6 +9,48 @@ identity verification API, in Swift: the iOS counterpart of
 > capture page: `POST /v1/sessions` returns its `url`, which a web view or
 > the browser can open. See [docs.verifner.com](https://docs.verifner.com).
 
+## Usage
+
+Not released yet: there is no version tag to depend on. To try it, add
+`https://github.com/VerifNer/swift-sdk` with Swift Package Manager (Xcode:
+File → Add Package Dependencies) on the `main` branch, and the `VerifNer`
+library to your app. iOS 15 or newer.
+
+Your server opens a session with its secret key (`POST /v1/sessions`) and
+gives the app only the session's `id` and `client_token`. Then show the flow
+full screen:
+
+```swift
+import VerifNer
+
+.fullScreenCover(item: $session) { s in
+    VerifNerFlow(
+        sessionId: s.id,
+        clientToken: s.clientToken,
+        options: VerifNerFlowOptions(lang: .fr),
+        onComplete: { _ in session = nil },  // photos received; your server has the verdict
+        onExit: { session = nil }
+    )
+}
+```
+
+With UIKit:
+
+```swift
+let flow = VerifNerViewController(
+    sessionId: id, clientToken: token,
+    onComplete: { [weak self] _ in self?.dismiss(animated: true) },
+    onExit: { [weak self] in self?.dismiss(animated: true) }
+)
+present(flow, animated: true)
+```
+
+`onComplete` means the photos were received, not that the person is
+verified: decide from the webhook or `GET /v1/sessions/:id` on your server.
+Add `NSCameraUsageDescription` to your `Info.plist`, or iOS closes the app
+when the camera opens. To read the document's chip, see
+[docs/nfc.md](./docs/nfc.md).
+
 ## Licence
 
 [MIT](./LICENSE).
