@@ -36,6 +36,9 @@ jobs:
           ')
           test -n "$id"
           echo "SIMULATOR=$id" >> "$GITHUB_ENV"
+          # Booted and settled before the tests: the screens' tests open
+          # windows, and the first one on a cold simulator is slow.
+          xcrun simctl bootstatus "$id" -b
       # Both products and their tests. Warnings are errors in this package's
       # targets, not in NFCPassportReader's (tool/strict.xcconfig says why).
       - name: Tests
