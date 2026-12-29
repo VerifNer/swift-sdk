@@ -89,6 +89,31 @@ final class ScreensTests: XCTestCase {
         XCTAssertEqual(mine.start, Copy.start.en, "a blank text keeps VerifNer's")
     }
 
+    @MainActor
+    func testTheWelcomesTitleAndButtonAreMediumAndItsLinesRegular() {
+        let welcome = Welcome(mode: .test, training: false, brand: nil, selfie: true, onLang: {}, onStart: {})
+        let all = texts(in: welcome)
+        let words = welcomeTexts(nil, .fr)
+        func weight(_ text: String) -> Font.Weight? { all.first { $0.text == text }?.weight }
+        XCTAssertEqual(weight(words.title), .medium)
+        XCTAssertEqual(weight(words.help), .regular)
+        XCTAssertEqual(weight(words.start), .medium)
+        XCTAssertEqual(weight(Copy.duration.fr), .regular)
+        XCTAssertTrue(all.count > 5, "\(all.map(\.text))")
+        XCTAssertEqual(Set(all.map(\.weight)), [.regular, .medium])
+        // Without branding the illustration tops it, never the mark: the
+        // mark is only in the « Sécurisé par VerifNer » line.
+        let drawings = icons(in: welcome).map(\.xml)
+        XCTAssertEqual(drawings.filter { $0 == welcomeIllustration }.count, 1)
+        XCTAssertEqual(drawings.filter { $0 == mark }.count, 1)
+        let branded = Welcome(
+            mode: nil, training: false, brand: brand(["app_name": "Banque Exemple"]), selfie: false,
+            onLang: {}, onStart: {}
+        )
+        XCTAssertFalse(icons(in: branded).contains { $0.xml == welcomeIllustration })
+        XCTAssertTrue(texts(in: branded).contains { $0.text == "B" })
+    }
+
     func testTheWelcomeListsTheSelfieOnlyWhenOneIsTaken() {
         XCTAssertEqual(welcomeSteps(selfie: false).map(\.title), [.stepDoc])
         XCTAssertEqual(welcomeSteps(selfie: true).map(\.title), [.stepDoc, .stepSelfie])

@@ -1,3 +1,4 @@
+import CoreText
 import SwiftUI
 import UIKit
 
@@ -7,8 +8,8 @@ import UIKit
 //
 // What the screens read from the theme of Core/Theme.swift: an `RGBA` as a
 // SwiftUI colour, the palette and the language in the environment, the
-// app's fonts (or the system's) at the person's text size, and the corners
-// a branding chooses.
+// app's fonts (or Figtree, shipped with the SDK) at the person's text size,
+// and the corners a branding chooses.
 
 extension RGBA {
     /// The colour for SwiftUI, in sRGB.
@@ -28,7 +29,7 @@ struct FlowScope {
     var ops: (any ImageOps)?
     /// The settings and links the screens open; nil only outside the flow.
     var links: (any SystemLinks)?
-    /// The app's font family, or the system's when nil.
+    /// The app's font family, or Figtree (`defaultFontFamily`) when nil.
     var fontFamily: String?
     /// The titles' font family; `fontFamily` when nil.
     var headingFontFamily: String?
@@ -143,7 +144,7 @@ func scaledSize(_ size: CGFloat, for typeSize: DynamicTypeSize) -> CGFloat {
     return UIFontMetrics(forTextStyle: .body).scaledValue(for: size, compatibleWith: traits)
 }
 
-/// The UIKit weight of a SwiftUI one; the flow uses 400 to 700.
+/// The UIKit weight of a SwiftUI one; the flow uses 400 and 500.
 func uiWeight(_ w: Font.Weight) -> UIFont.Weight {
     switch w {
     case .ultraLight: return .ultraLight
@@ -156,6 +157,23 @@ func uiWeight(_ w: Font.Weight) -> UIFont.Weight {
     case .black: return .black
     default: return .regular
     }
+}
+
+/// The flow's font when the app gives none: Figtree (SIL Open Font License
+/// 1.1), regular and medium, shipped in `Resources/Fonts` with its licence.
+let defaultFontFamily = "Figtree"
+
+/// Registers the package's Figtree faces for this process, once, before
+/// the first font is looked up. A face already registered (by an earlier
+/// call, or by an app that ships Figtree itself) is left as it is.
+private enum BundledFonts {
+    static let registered: Void = {
+        for name in ["Figtree-Regular", "Figtree-Medium"] {
+            guard let url = Bundle.module.url(forResource: name, withExtension: "ttf", subdirectory: "Fonts") else { continue }
+            // False with "already registered" on a second call: harmless.
+            _ = CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil)
+        }
+    }()
 }
 
 /// The faces already chosen, by family and weight.
@@ -181,12 +199,15 @@ private func faceName(_ family: String, _ weight: UIFont.Weight) -> String? {
     return best?.name
 }
 
-/// The flow's font: `family` when the app registered it (`UIAppFonts`),
-/// else the system font, at `size` points and `weight`.
+/// The flow's font at `size` points and `weight`: `family` when the app
+/// gives one, Figtree when it gives none (nil or empty). A family the app
+/// did not register (`UIAppFonts`) falls back to the system font.
 @MainActor
 func flowFont(family: String?, size: CGFloat, weight: Font.Weight) -> UIFont {
+    _ = BundledFonts.registered
     let w = uiWeight(weight)
-    if let family, !family.isEmpty, let name = faceName(family, w), let f = UIFont(name: name, size: size) {
+    let wanted = family.flatMap { $0.isEmpty ? nil : $0 } ?? defaultFontFamily
+    if let name = faceName(wanted, w), let f = UIFont(name: name, size: size) {
         return f
     }
     return .systemFont(ofSize: size, weight: w)

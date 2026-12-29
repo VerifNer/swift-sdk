@@ -33,6 +33,11 @@ let package = Package(
                 // required-reason API the package calls (system uptime,
                 // which times uploads and the camera).
                 .copy("Resources/PrivacyInfo.xcprivacy"),
+                // Figtree (SIL Open Font License 1.1), the flow's font when
+                // the app gives none: regular and medium, the only weights
+                // the screens use, with the licence that must travel with
+                // them. The same files as the React Native and Flutter SDKs.
+                .copy("Resources/Fonts"),
             ]
         ),
         .target(

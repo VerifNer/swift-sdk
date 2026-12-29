@@ -105,7 +105,7 @@ final class SvgTests: XCTestCase {
             VnIcons.sparkle, VnIcons.glasses, VnIcons.user, VnIcons.eye, VnIcons.camera,
             VnIcons.upload, VnIcons.image, VnIcons.check, VnIcons.retry, VnIcons.flip,
             VnIcons.chevron, VnIcons.alert, VnIcons.scan, VnIcons.hourglass,
-            mark, selfieIllustration, flipIllustration,
+            mark, selfieIllustration, flipIllustration, welcomeIllustration,
         ]
         all += DocumentArt.allCases.map(documentIllustration)
         for ios in [true, false] {

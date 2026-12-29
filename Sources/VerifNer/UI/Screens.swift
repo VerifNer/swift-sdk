@@ -97,7 +97,7 @@ struct Welcome: View {
             Headline(title: texts.title, help: texts.help)
             HStack(spacing: 8) {
                 Ico(VnIcons.clock, width: 17, color: p.mid)
-                Txt(flow.t(.duration), size: 15, weight: .semibold, color: p.mid)
+                Txt(flow.t(.duration), size: 15, color: p.mid)
             }
             .padding(.horizontal, 14)
             .frame(height: 36)
@@ -120,7 +120,7 @@ struct Welcome: View {
         let lang = languageSwitch(flow.lang)
         return HStack(spacing: 8) {
             if showsTestBadge(mode) {
-                Txt(flow.t(.testMode).uppercased(), size: 12, weight: .bold, color: p.warn, letterSpacing: 0.7)
+                Txt(flow.t(.testMode).uppercased(), size: 12, weight: .medium, color: p.warn, letterSpacing: 0.7)
                     .padding(.horizontal, 10)
                     .padding(.vertical, 5)
                     .background(Capsule().fill(p.warnTint.color))
@@ -128,7 +128,7 @@ struct Welcome: View {
             Tap(onTap: onLang, label: lang.label, pressedScale: 0.97) {
                 HStack(spacing: 6) {
                     Ico(VnIcons.globe, width: 17)
-                    Txt(lang.code, size: 14, weight: .semibold)
+                    Txt(lang.code, size: 14)
                 }
                 .padding(.horizontal, 12)
                 .frame(height: 36)
@@ -154,7 +154,7 @@ struct Welcome: View {
                 }
             }
             VStack(alignment: .leading, spacing: 2) {
-                Txt(flow.t(s.title), size: 18, weight: .bold)
+                Txt(flow.t(s.title), size: 18, weight: .medium)
                 Txt(flow.t(s.sub), size: 15.5, color: p.mid)
             }
             .padding(.top, 2)
@@ -288,10 +288,10 @@ struct ChooseDocument: View {
     private func countryRow(_ p: Palette, _ radius: CGFloat) -> some View {
         HStack(spacing: 14) {
             Flag(code: country, base: flags, size: 28)
-            Txt(countryName(country, flow.lang), size: 17, weight: .bold, maxLines: 1)
+            Txt(countryName(country, flow.lang), size: 17, weight: .medium, maxLines: 1)
                 .frame(maxWidth: .infinity, alignment: .leading)
             if onCountry != nil {
-                Txt(flow.t(.countryChange), size: 15, weight: .semibold, color: p.acc)
+                Txt(flow.t(.countryChange), size: 15, color: p.acc)
             }
         }
         .padding(.horizontal, 18)
@@ -307,7 +307,7 @@ struct ChooseDocument: View {
             HStack(spacing: 14) {
                 Ico(c.icon, width: 24)
                 VStack(alignment: .leading, spacing: 1) {
-                    Txt(title, size: 17, weight: .bold)
+                    Txt(title, size: 17, weight: .medium)
                     Txt(sub, size: 14.5, color: p.mid)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -443,7 +443,7 @@ struct Prepare: View {
     ) -> some View {
         HStack(spacing: 10) {
             icon()
-            Txt(label(), size: 15.5, weight: .semibold, maxLines: 1)
+            Txt(label(), size: 15.5, maxLines: 1)
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 10)
@@ -473,7 +473,7 @@ struct UploadTile: View {
                     .frame(width: 48, height: 48)
                     .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(p.surface.color))
                 VStack(alignment: .leading, spacing: 1) {
-                    Txt(flow.t(.uploadTile), size: 17, weight: .bold)
+                    Txt(flow.t(.uploadTile), size: 17, weight: .medium)
                     Txt(flow.t(.uploadSub), size: 14.5, color: p.mid)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -727,7 +727,7 @@ private struct Note<Icon: View>: View {
     var body: some View {
         HStack(spacing: 12) {
             icon()
-            Txt(text, size: 15.5, weight: .semibold, color: textColor, height: 21)
+            Txt(text, size: 15.5, color: textColor, height: 21)
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(.horizontal, 14)
@@ -834,7 +834,7 @@ struct Sending: View {
                 }
             }
             .frame(width: 24, height: 24)
-            Txt(flow.t(label), size: 16, weight: .semibold, color: state == .todo ? p.soft : p.text)
+            Txt(flow.t(label), size: 16, color: state == .todo ? p.soft : p.text)
         }
     }
 }
