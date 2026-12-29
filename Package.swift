@@ -14,7 +14,13 @@ let package = Package(
     targets: [
         .target(
             name: "VerifNer",
-            path: "Sources/VerifNer"
+            path: "Sources/VerifNer",
+            resources: [
+                // pico's face cascade (MIT) and its licence, byte for byte as
+                // in the React Native and Flutter SDKs.
+                .copy("Resources/facefinder"),
+                .copy("Resources/facefinder.LICENSE"),
+            ]
         ),
         .testTarget(
             name: "VerifNerTests",
