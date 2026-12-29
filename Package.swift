@@ -18,7 +18,7 @@ let package = Package(
         // The same reader as the React Native and Flutter SDKs (CocoaPods
         // `~> 2.1`, which resolves 2.3.1 today). 2.3.1 is the floor so the
         // three SDKs read with the same code; 3.x changed the API.
-        .package(url: "https://github.com/AndyQ/NFCPassportReader.git", .upToNextMajor(from: "2.3.1")),
+        .package(url: "https://github.com/AndyQ/NFCPassportReader.git", .upToNextMajor(from: "3.0.2")),
     ],
     targets: [
         .target(
