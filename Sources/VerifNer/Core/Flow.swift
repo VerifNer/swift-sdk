@@ -93,7 +93,7 @@ func hasChip(_ doc: DocumentType) -> Bool {
 }
 
 /// The screens, in order.
-func path(_ o: PathOptions) -> [ScreenKey] {
+func flowPath(_ o: PathOptions) -> [ScreenKey] {
     var p: [ScreenKey] = []
     if o.showWelcome { p.append(.welcome) }
     if o.documentType != .passport { p.append(.document) }
@@ -107,8 +107,8 @@ func path(_ o: PathOptions) -> [ScreenKey] {
 }
 
 /// Share of the path done when `key` shows, 0 to 100.
-func share(_ o: PathOptions, _ key: ScreenKey) -> Int {
-    let p = path(o)
+func progressShare(_ o: PathOptions, _ key: ScreenKey) -> Int {
+    let p = flowPath(o)
     let i = p.firstIndex(of: key) ?? 0
     return Int((Double(i) / Double(p.count - 1) * 100).rounded())
 }

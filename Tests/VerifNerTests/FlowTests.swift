@@ -19,27 +19,27 @@ private func opts(
 
 final class FlowTests: XCTestCase {
     func testACNIWithASelfieGoesThroughEveryScreen() {
-        XCTAssertEqual(path(opts()), [
+        XCTAssertEqual(flowPath(opts()), [
             .welcome, .document, .prepare, .front, .flip, .back, .selfiePrep, .selfie, .sending,
         ])
     }
 
     func testAPassportAskedForSkipsThePickerAndTheBack() {
-        XCTAssertEqual(path(opts(documentType: passport, doc: passport)), [
+        XCTAssertEqual(flowPath(opts(documentType: passport, doc: passport)), [
             .welcome, .prepare, .front, .selfiePrep, .selfie, .sending,
         ])
     }
 
     func testThePaperCardHasOneSideNoSelfieNoWelcome() {
-        XCTAssertEqual(path(opts(showWelcome: false, doc: cniOld, selfie: false)), [
+        XCTAssertEqual(flowPath(opts(showWelcome: false, doc: cniOld, selfie: false)), [
             .document, .prepare, .front, .sending,
         ])
     }
 
     func testTheProgressShareRunsFrom0To100() {
-        XCTAssertEqual(share(opts(), .welcome), 0)
-        XCTAssertEqual(share(opts(), .sending), 100)
-        XCTAssertEqual(share(opts(), .front), 38)
+        XCTAssertEqual(progressShare(opts(), .welcome), 0)
+        XCTAssertEqual(progressShare(opts(), .sending), 100)
+        XCTAssertEqual(progressShare(opts(), .front), 38)
     }
 
     func testAfterEachPhoto() {
@@ -54,15 +54,15 @@ final class FlowTests: XCTestCase {
     }
 
     func testTheChipStepSitsAfterTheDocumentPhotosAndNeverForThePaperCNI() throws {
-        XCTAssertEqual(path(opts(showWelcome: false, documentType: passport, doc: passport, chip: true)), [
+        XCTAssertEqual(flowPath(opts(showWelcome: false, documentType: passport, doc: passport, chip: true)), [
             .prepare, .front, .chip, .selfiePrep, .selfie, .sending,
         ])
-        let card = path(opts(showWelcome: false, chip: true))
+        let card = flowPath(opts(showWelcome: false, chip: true))
         let flip = try XCTUnwrap(card.firstIndex(of: .flip))
         let chip = try XCTUnwrap(card.firstIndex(of: .chip))
         XCTAssertEqual(Array(card[flip...chip]), [.flip, .back, .chip])
-        XCTAssertFalse(path(opts(doc: cniOld, chip: true)).contains(.chip))
-        XCTAssertFalse(path(opts()).contains(.chip))
+        XCTAssertFalse(flowPath(opts(doc: cniOld, chip: true)).contains(.chip))
+        XCTAssertFalse(flowPath(opts()).contains(.chip))
     }
 
     func testAConfirmedDocumentPhotoLeadsToTheChipStepWhenItIsOn() {

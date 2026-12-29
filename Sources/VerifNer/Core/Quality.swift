@@ -98,10 +98,10 @@ struct QualityThresholds: Sendable, Equatable {
 }
 
 /// The default gates, the same as the other SDKs.
-let quality = QualityThresholds()
+let defaultQuality = QualityThresholds()
 
 /// Scores a grayscale frame and names its worst problem, dark first.
-func assess(_ gray: [UInt8], width: Int, height: Int, _ q: QualityThresholds = quality) -> FrameQuality {
+func assess(_ gray: [UInt8], width: Int, height: Int, _ q: QualityThresholds = defaultQuality) -> FrameQuality {
     let s = sharpness(gray, width: width, height: height)
     let g = glare(gray)
     let b = brightness(gray)
