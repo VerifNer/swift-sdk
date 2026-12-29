@@ -58,7 +58,11 @@ internet to read.
   discussion first.
 - Swift 6 language mode with strict concurrency; no `@unchecked Sendable`
   without a comment saying why it is safe.
-- Run the tests on an iOS simulator
-  (`xcodebuild test -scheme VerifNer -destination 'platform=iOS Simulator,name=iPhone 17'`,
-  any iPhone simulator will do) before opening a pull request. The package is
-  iOS only: `swift build` on a Mac is not a check.
+- Run the tests of both products on an iOS simulator
+  (`xcodebuild test -scheme VerifNer-Package -destination 'platform=iOS Simulator,name=iPhone 17' -xcconfig tool/strict.xcconfig`,
+  any iPhone simulator will do) before opening a pull request. The
+  xcconfig makes warnings errors in this package's targets only (a plain
+  `SWIFT_TREAT_WARNINGS_AS_ERRORS=YES` stops in NFCPassportReader, whose
+  warnings Xcode suppresses). The package is iOS only: `swift build` on a Mac
+  is not a check. The simulator has no NFC: the chip reader is tested
+  through a fake driver, and only a physical iPhone reads a chip.

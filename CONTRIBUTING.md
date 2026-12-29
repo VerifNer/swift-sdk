@@ -28,20 +28,28 @@ This is a Swift package with two products:
   Apple's frameworks only.
 - `VerifNerNFC` in `Sources/VerifNerNFC/`: the chip reader, on
   NFCPassportReader. Apps that do not add this product get no NFC code.
-- Tests in `Tests/VerifNerTests/`, one file per module, under the same names
-  as the React Native SDK's.
+- Tests in `Tests/VerifNerTests/` and `Tests/VerifNerNFCTests/`, one file
+  per module, under the same names as the React Native SDK's.
 
 You need Xcode 16 or newer. Then:
 
 ```sh
-xcodebuild test -scheme VerifNer \
-  -destination 'platform=iOS Simulator,name=iPhone 17'
+xcodebuild test -scheme VerifNer-Package \
+  -destination 'platform=iOS Simulator,name=iPhone 17' \
+  -xcconfig tool/strict.xcconfig
 ```
 
+`VerifNer-Package` builds and tests both products. `tool/strict.xcconfig`
+makes warnings errors in this package's own targets, as CI does, and leaves
+NFCPassportReader's alone (Xcode suppresses a dependency's warnings, and
+`SWIFT_TREAT_WARNINGS_AS_ERRORS=YES` on the command line conflicts with that).
 Use any iPhone simulator you have (`xcrun simctl list devices available`).
 The package is iOS only: `swift build` on a Mac builds for macOS and is not a
 check. Changes that touch the camera or image processing
-must be tried on a physical iPhone: the simulator has no camera.
+must be tried on a physical iPhone: the simulator has no camera. Neither has
+it NFC: changes to the chip reader must be tried on an iPhone with a real
+passport or ID card with a chip (see [docs/nfc.md](./docs/nfc.md)), and
+nothing read from it goes into the repository.
 
 ### Staying in step with the React Native SDK
 

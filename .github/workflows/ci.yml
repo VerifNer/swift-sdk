@@ -36,14 +36,16 @@ jobs:
           ')
           test -n "$id"
           echo "SIMULATOR=$id" >> "$GITHUB_ENV"
+      # Both products and their tests. Warnings are errors in this package's
+      # targets, not in NFCPassportReader's (tool/strict.xcconfig says why).
       - name: Tests
         run: |
-          xcodebuild test -scheme VerifNer \
+          xcodebuild test -scheme VerifNer-Package \
             -destination "platform=iOS Simulator,id=$SIMULATOR" \
-            SWIFT_TREAT_WARNINGS_AS_ERRORS=YES
+            -xcconfig tool/strict.xcconfig
       # What an app's release build compiles: no test-only path left behind.
       - name: Release build
         run: |
-          xcodebuild build -scheme VerifNer -configuration Release \
+          xcodebuild build -scheme VerifNer-Package -configuration Release \
             -destination 'generic/platform=iOS' \
-            SWIFT_TREAT_WARNINGS_AS_ERRORS=YES
+            -xcconfig tool/strict.xcconfig
