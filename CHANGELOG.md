@@ -30,3 +30,14 @@ any release may break).
   (sharpness, glare, brightness, steadiness), the guide frames, the order of
   the screens, and pico's face finder with its MIT cascade, which scores
   every window exactly as the React Native SDK does.
+- `VerifNerNFC`, a second, optional product: `NFCChipReader` reads a
+  document's chip (PACE then BAC, EF.SOD, DG1 and the portrait, untouched)
+  through NFCPassportReader 2.x, the reader of the other SDKs. The core
+  product only knows the `ChipReading` protocol, so an app that does not add
+  `VerifNerNFC` gets no NFC code, entitlement or dependency. See
+  `docs/nfc.md`; not yet tried on an iPhone.
+- The camera and image work the screens will use: an AVFoundation camera
+  (4:3 photos, preview frames about four times a second), the crop to the
+  guide, scaling to 1600 px and re-encoding to about 300 KB, the photo
+  check's copy and the liveness frames. Apps need `NSCameraUsageDescription`
+  in their `Info.plist`.
